@@ -17,7 +17,7 @@ export const generalFaq: L<{ q: string; a: string }[]> = {
     },
     {
       q: "Fazem tratamentos ao domicílio?",
-      a: "Sim. Fazemos fisioterapia ao domicílio em Penafiel e nos concelhos vizinhos. Diga-nos a sua localidade e confirmamos.",
+      a: "Sim. Fazemos fisioterapia ao domicílio. Diga-nos a sua localidade e confirmamos se chegamos até si.",
     },
     {
       q: "Têm acordos com seguradoras?",
@@ -39,7 +39,7 @@ export const generalFaq: L<{ q: string; a: string }[]> = {
     },
     {
       q: "Do you offer home treatment?",
-      a: "Yes. We offer home physiotherapy in Penafiel and neighbouring municipalities. Tell us where you live and we will confirm.",
+      a: "Yes. We offer home physiotherapy. Tell us where you live and we will confirm whether we can reach you.",
     },
     {
       q: "Do you have agreements with insurance companies?",

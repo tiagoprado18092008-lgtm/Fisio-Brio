@@ -1,13 +1,16 @@
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, ShieldCheck, Star } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { isPending } from "@/config/site";
+import { contact } from "@/content/contact";
 import { home } from "@/content/home";
+import { team } from "@/content/team";
 import { reviewsPage } from "@/content/pages";
 import { googleRating } from "@/content/reviews";
 import type { Locale } from "@/content/types";
 import { tr } from "@/lib/i18n";
 import { rv } from "@/lib/reveal";
 import { GOOGLE_STAR, GoogleIcon } from "@/components/ui/BrandIcons";
-import { googleProfilePending, googleReviewsUrl } from "@/lib/reviews";
+import { googleReviewsUrl } from "@/lib/reviews";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { ReviewCards } from "@/components/page/ReviewCards";
 
@@ -19,6 +22,9 @@ import { ReviewCards } from "@/components/page/ReviewCards";
  * band never says "read reviews" nor shows a review count. The score is the
  * one the client confirmed (content/reviews.ts) until the Places API supplies
  * the live rating. `steps` (clinic page) adds how to leave a review.
+ * Without `steps` (home), two credentials anyone can check sit under the title
+ * (trust audit 2026-12-07): the physiotherapists' licences and the clinic's
+ * ERS registration, both read from content, so the band is never just a lone card.
  */
 export async function ReviewsBand({
   locale,
@@ -39,6 +45,13 @@ export async function ReviewsBand({
   const href = google?.url ?? googleReviewsUrl;
   const rating = google?.rating ?? googleRating.value;
   const H = headingLevel;
+  const cred = tr(r.credentials, locale);
+  const cedulas = team.flatMap((m) => (m.cedula ? [m.cedula] : []));
+  const and = locale === "pt" ? " e " : " and ";
+  const credentials = [
+    cedulas.length > 0 && { key: "cedulas", icon: BadgeCheck, title: cred.cedulas.title, detail: cred.cedulas.detail.replace("{numbers}", cedulas.join(and)) },
+    !isPending(contact.ersRegistration) && { key: "ers", icon: ShieldCheck, title: cred.ers.title, detail: cred.ers.detail.replace("{number}", contact.ersRegistration) },
+  ].filter((c) => c !== false);
   const score = rating.toLocaleString(locale === "pt" ? "pt-PT" : "en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
@@ -51,6 +64,21 @@ export async function ReviewsBand({
           <p {...rv(1)} className="mt-5 max-w-[44ch] text-lead">
             {tr(r.text, locale)}
           </p>
+          {!steps && credentials.length > 0 && (
+            <ul {...rv(2)} className="mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
+              {credentials.map(({ key, icon: Icon, title: ct, detail }) => (
+                <li key={key} className="flex items-start gap-4 rounded-card bg-paper p-5 shadow-chip">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-mist text-cyan-deep">
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block font-semibold leading-snug">{ct}</span>
+                    <span className="mt-1 block text-small text-soft">{detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
           {steps && (
             <div {...rv(2)} className="mt-10 border-t border-ink/15 pt-8">
               <p className="font-display text-title font-semibold">{tr(reviewsPage.howTitle, locale)}</p>
@@ -102,7 +130,6 @@ export async function ReviewsBand({
           <span className="mt-7 flex items-center justify-between border-t border-line pt-5 text-ui font-semibold text-cyan-deep">
             <span className="underline-offset-4 group-hover:underline">
               {t("seeOnGoogle")}
-              {googleProfilePending && !google && " [CONFIRMAR link]"}
             </span>
             <span className="inline-flex size-9 items-center justify-center rounded-full bg-cyan text-ink transition-[rotate,background-color] duration-500 ease-[var(--ease-soft)] group-hover:rotate-45 group-hover:bg-cyan-press">
               <ArrowUpRight className="size-4" aria-hidden />

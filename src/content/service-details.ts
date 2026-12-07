@@ -111,7 +111,7 @@ export const practical: Record<string, L<{ title: string; items: Pillar[] }>> = 
     {
       title: "Antes da primeira visita",
       items: [
-        { icon: "MapPin", title: "Área", text: "Penafiel e concelhos vizinhos [CONFIRMAR área]. Diga-nos a localidade e confirmamos." },
+        { icon: "MapPin", title: "Área", text: "Diga-nos a sua localidade e confirmamos se chegamos até si." },
         { icon: "Package", title: "Material", text: "Levamos o essencial. Não precisa de ter equipamento em casa." },
         { icon: "Users", title: "Acompanhante", text: "Um familiar pode e deve estar presente, para aprender a ajudar." },
         { icon: "MessageCircle", title: "Marcação", text: "Por WhatsApp ou telefone, com a morada e a situação de quem vamos acompanhar." },
@@ -120,7 +120,7 @@ export const practical: Record<string, L<{ title: string; items: Pillar[] }>> = 
     {
       title: "Before the first visit",
       items: [
-        { icon: "MapPin", title: "Area", text: "Penafiel and neighbouring municipalities [CONFIRMAR área]. Tell us your town and we will confirm." },
+        { icon: "MapPin", title: "Area", text: "Tell us your town and we will confirm whether we can reach you." },
         { icon: "Package", title: "Equipment", text: "We bring the essentials. You do not need any equipment at home." },
         { icon: "Users", title: "Companion", text: "A family member can, and ideally should, be present to learn how to help." },
         { icon: "MessageCircle", title: "Booking", text: "On WhatsApp or by phone, with the address and the situation of the person we will see." },

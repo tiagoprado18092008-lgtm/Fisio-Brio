@@ -34,7 +34,7 @@ Small, young, multidisciplinary team in Oldrões that treats from babies to seni
 - Bilingual PT-PT (default) and EN.
 - Health advertising rules: no cure promises, no guaranteed results, no comparison with other clinics.
 - Tracking for Google Ads (GTM) loads only after cookie consent.
-- Open decisions: Zappy URL, Google Business profile link, ERS registration number, home-visit area, pilates format, psychology age groups, which professionals deliver RPG / home physio / pilates, final team bios and photos.
+- Open decisions: Zappy URL, Google Business profile link, home-visit area, pilates format, psychology age groups, which professionals deliver RPG / home physio / pilates, final team bios and photos.
 
 ## Brand Commitments
 

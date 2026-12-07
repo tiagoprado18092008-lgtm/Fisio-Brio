@@ -4,7 +4,7 @@ export interface TeamMember {
   slug: string;
   name: string;
   role: L<string>;
-  /** Provisional bios marked [CONFIRMAR]; final bios come from the client. */
+  /** [CONFIRMAR] Provisional bios (true to each role, nothing invented); final bios come from the client. Not marked in the text, patients read it. */
   bio: L<string>;
   /** Professional licence number (cédula). Optional, filled later. */
   cedula: string;
@@ -28,8 +28,8 @@ export const team: TeamMember[] = [
     name: "Joana Mota",
     role: { pt: "Fundadora · Fisioterapeuta e Osteopata", en: "Founder · Physiotherapist and Osteopath" },
     bio: {
-      pt: "[CONFIRMAR] Fundadora da Fisio Brio, é fisioterapeuta e osteopata. Acompanha pessoas com dor e limitações do movimento, combinando o exercício terapêutico com a terapia manual.",
-      en: "[CONFIRMAR] Founder of Fisio Brio, she is a physiotherapist and osteopath. She works with people living with pain and movement limitations, combining therapeutic exercise with manual therapy.",
+      pt: "Fundadora da Fisio Brio, é fisioterapeuta e osteopata. Acompanha pessoas com dor e limitações do movimento, combinando o exercício terapêutico com a terapia manual.",
+      en: "Founder of Fisio Brio, she is a physiotherapist and osteopath. She works with people living with pain and movement limitations, combining therapeutic exercise with manual therapy.",
     },
     cedula: "3721",
     founder: true,
@@ -40,8 +40,8 @@ export const team: TeamMember[] = [
     name: "Daniela Moreira",
     role: { pt: "Fisioterapeuta", en: "Physiotherapist" },
     bio: {
-      pt: "[CONFIRMAR] Fisioterapeuta na Fisio Brio. Avalia e trata alterações do movimento e da dor, com planos de tratamento ajustados a cada pessoa.",
-      en: "[CONFIRMAR] Physiotherapist at Fisio Brio. She assesses and treats movement problems and pain, with treatment plans tailored to each person.",
+      pt: "Fisioterapeuta na Fisio Brio. Avalia e trata alterações do movimento e da dor, com planos de tratamento ajustados a cada pessoa.",
+      en: "Physiotherapist at Fisio Brio. She assesses and treats movement problems and pain, with treatment plans tailored to each person.",
     },
     cedula: "13414",
     photo: photo("daniela-moreira", "Daniela Moreira", true),

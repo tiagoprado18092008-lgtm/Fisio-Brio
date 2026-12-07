@@ -19,6 +19,7 @@ import { JsonLd } from "@/components/layout/JsonLd";
 import { Providers } from "@/components/layout/Providers";
 import { RevealObserver } from "@/components/layout/RevealObserver";
 import { RouteLoader } from "@/components/layout/RouteLoader";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import "../globals.css";
 
@@ -56,10 +57,16 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(SITE_URL),
     title: {
       default: t("siteTitle"),
-      template: "%s | Fisio Brio — Penafiel",
+      template: "%s | Fisio Brio",
     },
     applicationName: "Fisio Brio",
-    ...pageMetadata({ locale, path: "/", description: t("siteDescription") }),
+    ...pageMetadata({
+      locale,
+      path: "/",
+      description: t("siteDescription"),
+      shareTitle: t("shareTitle"),
+      shareDescription: t("shareDescription"),
+    }),
   };
 }
 
@@ -118,7 +125,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               {children}
             </main>
             <Footer locale={locale} />
-            <WhatsAppFloat href={whatsappHref} label={t("a11y.whatsappFloat")} />
+            <WhatsAppFloat number={contact.whatsapp.number} locale={locale} label={t("a11y.whatsappFloat")} />
             <CookieBanner
               labels={{
                 text: t("cookies.text"),
@@ -130,6 +137,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <Analytics />
             <RevealObserver />
             <RouteLoader label={t("a11y.loading")} />
+            <SmoothScroll />
           </Providers>
         </NextIntlClientProvider>
         <JsonLd locale={locale} />

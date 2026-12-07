@@ -6,8 +6,9 @@ import { rv } from "@/lib/reveal";
 import { Situations } from "@/components/ui/Situations";
 
 /**
- * What people come to us with (sport, pregnancy, desk work, surgery, anxiety),
- * each leading to the service that fits. Replaced the age profiles on 2026-12-04.
+ * What people come to us with (sport, pregnancy, desk work, anxiety), each
+ * leading to the service that fits. Replaced the age profiles on 2026-12-04;
+ * only on /servicos since 2026-12-07 (removed from home).
  */
 export function SituationsSection({ locale, tone = "shell" }: { locale: Locale; tone?: "shell" | "paper" }) {
   const s = home.situations;

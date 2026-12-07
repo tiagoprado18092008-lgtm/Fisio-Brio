@@ -4,9 +4,7 @@ import { home } from "@/content/home";
 import { photos } from "@/content/images";
 import type { Locale } from "@/content/types";
 import { tr } from "@/lib/i18n";
-import { rv } from "@/lib/reveal";
 import { Actions } from "@/components/ui/Actions";
-import { CountUp } from "@/components/ui/CountUp";
 
 /**
  * Hero (client reference, 2026-12-04): one photo frame almost as wide and as
@@ -16,7 +14,7 @@ import { CountUp } from "@/components/ui/CountUp";
  * actions and the landline note. Nothing else sits on the photo.
  * The section slides up behind the sticky header (pt-4 + h-16 = 5rem;
  * lg: pt-6 + h-[4.25rem] = 5.75rem, see Header.tsx).
- * Under the frame, below the fold, a row of three true facts about the clinic.
+ * Nothing under the frame: the facts row was removed (client 2026-12-07).
  * On scroll (globals.css, view timeline --hero) the frame recedes, the words
  * (.hero-out) lift and fade, and the photograph sinks slower than the page.
  */
@@ -32,7 +30,6 @@ export async function Hero({ locale }: { locale: Locale }) {
   const small = photos.heroPilatesMobile;
   const alt = tr(main.alt, locale);
   const video = h.video?.src;
-  const facts = tr(h.facts, locale);
   const {
     props: { srcSet: wideSet },
   } = getImageProps({ alt, src: main.src, width: main.width, height: main.height, sizes: "100vw" });
@@ -49,7 +46,7 @@ export async function Hero({ locale }: { locale: Locale }) {
   });
 
   return (
-    <section aria-labelledby="hero-title" className="-mt-[5rem] bg-shell pb-14 lg:-mt-[5.75rem] lg:pb-20">
+    <section aria-labelledby="hero-title" className="-mt-[5rem] bg-shell lg:-mt-[5.75rem]">
       <div className="p-2 lg:p-3">
         <div className="hero-frame relative isolate flex min-h-[calc(100svh-1rem)] items-end overflow-hidden rounded-frame bg-shade text-on-ink shadow-lift lg:min-h-[max(42rem,calc(100svh-1.5rem))]">
           {/* Photograph and scrims move as one layer (.hero-media: pull-back on
@@ -104,19 +101,6 @@ export async function Hero({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="frame">
-        <ul className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-0 lg:mt-14">
-          {facts.map((f, i) => (
-            <li key={f.label} {...rv(i)} className="sm:border-l sm:border-line sm:px-8 sm:first:border-l-0 sm:first:pl-0">
-              <span className="block font-display text-stat leading-none font-light whitespace-nowrap text-ink">
-                <CountUp value={f.value} />
-              </span>
-              <span className="mt-3 block max-w-[24ch] text-soft">{f.label}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

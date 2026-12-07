@@ -35,7 +35,7 @@ export function Figure({
   const alt = useSlot ? tr(slot.alt, locale) : tr(picture.alt, locale);
 
   const img = (
-    <div className={cn("pic-wipe drift relative overflow-hidden rounded-pic bg-mist", className)}>
+    <div className={cn("pic-wipe relative overflow-hidden rounded-pic bg-mist", className)}>
       <Image
         src={src}
         alt={alt}

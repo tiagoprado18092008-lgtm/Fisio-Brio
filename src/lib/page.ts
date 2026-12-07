@@ -13,7 +13,7 @@ export function metaFor(key: PageKey) {
     const locale = (await params).locale as Locale;
     const page = pages[key];
     const seo = tr(page.seo, locale);
-    return pageMetadata({ locale, path: page.path, title: seo.title, description: seo.description });
+    return pageMetadata({ locale, path: page.path, ...seo });
   };
 }
 

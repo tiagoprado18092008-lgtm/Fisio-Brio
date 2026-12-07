@@ -100,7 +100,7 @@ The scale:
 - `ui`: buttons, nav and labels, weight 600.
 - `small`.
 
-Figures use Plus Jakarta Sans 300: `stat` (hero facts), `numeral` (fact cards) and `score` (the Google rating). `ui-lg` is for large buttons and the cookie banner, `nav` / `nav-sub` for the two levels of the mobile menu, and `quote` for quotations. No raw `text-[…]` sizes and no Tailwind defaults (`text-sm`, `text-lg`…).
+Figures use Plus Jakarta Sans 300: `numeral` (fact cards) and `score` (the Google rating). `ui-lg` is for large buttons and the cookie banner, `nav` / `nav-sub` for the two levels of the mobile menu, and `quote` for quotations. No raw `text-[…]` sizes and no Tailwind defaults (`text-sm`, `text-lg`…).
 
 **Tracking lives in the token.** A size that always takes the same letter-spacing or line height carries it in `globals.css` (`--text-display--letter-spacing`, `--text-display--line-height`, and the same for `numeral`, `stat`, `score` and `nav`). Pages write `text-display font-bold`, never `tracking-[…]` next to it. A different tracking on one of these sizes is a design decision, so record it here first.
 
@@ -161,7 +161,7 @@ Glass is never a section background, and glass is never stacked on glass.
   No contact column and no newsletter.
 
 **Photo blocks**
-- **Home hero**: a `rounded-frame` photo frame, almost full-bleed and as tall as the screen, with a `shade` scrim. A white `display` headline with one word on a cyan highlight box, the standfirst, then `Actions`. Nothing else sits on the photo. The facts row comes below it.
+- **Home hero**: a `rounded-frame` photo frame, almost full-bleed and as tall as the screen, with a `shade` scrim. A white `display` headline with one word on a cyan highlight box, the standfirst, then `Actions`. Nothing else sits on the photo. Nothing sits under the frame (the facts row was removed on 2026-12-07).
 - **PageHero** (inner pages): a breadcrumb, then a wide photo frame under a `shade` scrim with a white title and standfirst, then the actions. With no photo, the text-only variant takes an optional `aside` card.
 - **Photo card with glass caption** (ServicesBento): a cover photo with a `glass-light` panel inset 0.625–1rem.
 - **Situations list**: numbered rows beside one large photo that cross-fades (the photo appears inline on phones). It autoplays while in view; a cyan line fills under the open row.

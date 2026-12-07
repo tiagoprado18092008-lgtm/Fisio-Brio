@@ -11,7 +11,6 @@ import { visual } from "@/content/images";
 import { categories, getService, serviceHref, services } from "@/content/services";
 import { pillars, practical } from "@/content/service-details";
 import { subServiceHref, subServicesOf } from "@/content/subservices";
-import { getMember } from "@/content/team";
 import type { Locale } from "@/content/types";
 import { paragraphs, tr } from "@/lib/i18n";
 import { localePath, pageMetadata } from "@/lib/metadata";
@@ -51,7 +50,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[slug]">
   const service = getService(slug);
   if (!service) return {};
   const seo = tr(service.seo, locale as Locale);
-  return pageMetadata({ locale: locale as Locale, path: `/${slug}`, title: seo.title, description: seo.description });
+  return pageMetadata({ locale: locale as Locale, path: `/${slug}`, ...seo });
 }
 
 export default async function ServicePage({ params }: PageProps<"/[locale]/[slug]">) {
@@ -68,7 +67,6 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/[slug
   const free = !!service.photoFree;
   const pic = visual(service.visual);
   const detail = visual(service.visualDetail);
-  const members = service.professionals.map(getMember).filter((m) => !!m);
   const others = services.filter((s) => s.slug !== service.slug);
   const intro = paragraphs(tr(service.intro, locale));
   const areas = subServicesOf(service.slug);
@@ -337,48 +335,13 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/[slug
         </div>
       </section>
 
-      {/* Who treats you + questions */}
+      {/* Service questions. Client 2026-12-07: no "who treats you" block on any service page. */}
       <section aria-labelledby="faq-service-title" className="bg-paper py-20 lg:py-28">
-        <div className="frame grid gap-14 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-          <div>
-            <h2 id="team-title" {...rv(0)} className="split-title text-title">
-              {t("page.whoTreats")}
-            </h2>
-            {members.length > 0 ? (
-              <ul className="mt-6 grid gap-3">
-                {members.map((m, i) => (
-                  <li key={m.slug} {...rv(i + 1)}>
-                    <Link
-                      href={`/equipa#${m.slug}`}
-                      className="group flex items-center gap-4 rounded-card border border-line bg-paper p-3 pr-5 transition-[box-shadow,border-color] duration-500 hover:border-transparent hover:shadow-lift"
-                    >
-                      <span className="relative size-20 shrink-0 overflow-hidden rounded-panel bg-mist">
-                        <Image src={m.photo.src} alt="" fill sizes="80px" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.06]" />
-                      </span>
-                      <span className="flex-1">
-                        <span className="block font-display text-lead font-semibold group-hover:text-cyan-deep">{m.name}</span>
-                        <span className="mt-0.5 block text-small text-soft">{tr(m.role, locale)}</span>
-                      </span>
-                      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-mist text-cyan-deep transition-[rotate,background-color,color] duration-500 ease-[var(--ease-soft)] group-hover:rotate-45 group-hover:bg-cyan group-hover:text-ink">
-                        <ArrowUpRight className="size-4" aria-hidden />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-6 flex items-center gap-4 rounded-card bg-shell p-5 text-soft">
-                <Image src="/brand/mark.png" alt="" width={48} height={48} className="size-12 opacity-60" />
-                {t("page.toConfirm")} [CONFIRMAR]
-              </p>
-            )}
-          </div>
-          <div>
-            <h2 id="faq-service-title" {...rv(0)} className="split-title mb-8 text-title">
-              {t("page.faqService", { service: name })}
-            </h2>
-            <FaqText items={tr(service.faq, locale)} name={`faq-${service.slug}`} />
-          </div>
+        <div className="frame max-w-4xl">
+          <h2 id="faq-service-title" {...rv(0)} className="split-title mb-8 text-title">
+            {t("page.faqService", { service: name })}
+          </h2>
+          <FaqText items={tr(service.faq, locale)} name={`faq-${service.slug}`} />
         </div>
       </section>
 
@@ -449,7 +412,9 @@ function RouteCard({ area, points }: { area: string; points: string[] }) {
         <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-paper/60">
           <Image src="/brand/mark.png" alt="" width={600} height={600} className="size-8" />
         </span>
-        <svg viewBox="0 0 200 24" className="h-6 flex-1" preserveAspectRatio="none">
+        {/* w-0 + flex-1: an SVG with only a height takes 200px (its viewBox ratio) as
+            its minimum width, which pushed this card, and the page, past a phone's edge. */}
+        <svg viewBox="0 0 200 24" className="h-6 w-0 flex-1" preserveAspectRatio="none">
           <path d="M2 12 C 50 -4, 80 28, 120 12 S 180 4, 198 12" fill="none" className="dash-flow stroke-ink" strokeWidth="2.5" strokeLinecap="round" />
         </svg>
         <span className="bob inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-paper text-cyan-deep shadow-chip">

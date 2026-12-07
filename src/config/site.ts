@@ -12,6 +12,18 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fisiobrio.p
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
 
+/**
+ * Umami: visit counting without cookies (every visitor, no consent needed):
+ * which page, where they came from (site, search, UTM campaign), approximate
+ * city, device, and the tracked clicks. Website ID from Umami → Websites → Edit.
+ */
+export const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? "";
+/** Umami Cloud by default; point it at a self-hosted Umami if the clinic ever moves. */
+export const UMAMI_SCRIPT_URL = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || "https://cloud.umami.is/script.js";
+/** Count visits only on the real domain (and its www), never on localhost or previews. */
+const SITE_HOST = new URL(SITE_URL).hostname.replace(/^www\./, "");
+export const UMAMI_DOMAINS = `${SITE_HOST},www.${SITE_HOST}`;
+
 /** Google Places API (New): key + the clinic's Place ID. Server-side only. */
 export const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_PLACES_API_KEY ?? "";
 export const GOOGLE_PLACE_ID = process.env.GOOGLE_PLACE_ID ?? "";

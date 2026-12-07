@@ -2,14 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Script from "next/script";
-import { GTM_ID } from "@/config/site";
+import { GTM_ID, UMAMI_DOMAINS, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from "@/config/site";
 import { CONSENT_EVENT, readConsent, type Consent } from "@/lib/consent";
 import { trackEvent } from "@/lib/tracking";
 
 /**
  * 1. Delegated click tracking: any element with data-track="<event>" pushes
- *    that event to the dataLayer (tel:, WhatsApp, Zappy, email…).
- * 2. Loads Google Tag Manager only after the visitor accepts cookies and
+ *    that event to the dataLayer and to Umami (tel:, WhatsApp, Zappy, email…).
+ * 2. Umami, when NEXT_PUBLIC_UMAMI_WEBSITE_ID is set: counts every visit
+ *    without cookies (nothing is stored on the device, the IP is not kept), so
+ *    it runs without consent. Only on the real domain; honours Do Not Track.
+ *    It follows client-side navigation by itself (history.pushState).
+ * 3. Loads Google Tag Manager only after the visitor accepts cookies and
  *    only when NEXT_PUBLIC_GTM_ID is set, declaring Consent Mode v2 state first
  *    (measurement and ad conversions granted; ad personalisation stays denied).
  */
@@ -37,11 +41,23 @@ export function Analytics() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  if (consent !== "accepted" || !GTM_ID) return null;
-
   return (
-    <Script id="gtm" strategy="afterInteractive">
-      {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'});(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
-    </Script>
+    <>
+      {UMAMI_WEBSITE_ID && (
+        <Script
+          id="umami"
+          src={UMAMI_SCRIPT_URL}
+          strategy="afterInteractive"
+          data-website-id={UMAMI_WEBSITE_ID}
+          data-domains={UMAMI_DOMAINS}
+          data-do-not-track="true"
+        />
+      )}
+      {consent === "accepted" && GTM_ID && (
+        <Script id="gtm" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'});(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
+      )}
+    </>
   );
 }

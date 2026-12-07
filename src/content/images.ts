@@ -2,9 +2,16 @@ import type { L } from "./types";
 
 /*
  * Pictures. `photos` holds the clinic’s own shoot (December 2026, originals in
- * ../FISIO_BRIO_JPG_, web versions max 1800px in /public/images) plus one
- * open-licence photo kept for the home hero until the video arrives.
- * `places` are open-licence photos of Penafiel, credited on /creditos.
+ * ../FISIO_BRIO_JPG_; web versions in /public/images re-exported from them on
+ * 2026-12-07 at 2560px on the long edge — the home hero at 3840px wide, its
+ * mobile crop at 2048px — as JPEG q92 4:4:4, so next/image never upscales on
+ * retina screens or compresses an already compressed file) plus one
+ * open-licence photo (`tratamento`) that is no longer shown.
+ * `places` are open-licence photos of Penafiel, also no longer shown.
+ * The image credits page was removed (client 2026-12-07) because every photo
+ * on the site is the clinic's own. `tratamento` and three of the `places` are
+ * CC BY: showing any of them again needs a visible credit (author, licence,
+ * link) next to it.
  */
 
 export interface Picture {
@@ -98,7 +105,7 @@ export const photos = {
   },
   pediatricaDetalhe: {
     src: "/images/detalhe/osteopatia-pediatrica.jpg",
-    width: 1706,
+    width: 1707,
     height: 2560,
     alt: { pt: "Osteopata sorridente com um bebé ao colo", en: "A smiling osteopath holding a baby on her lap" },
     credit: OWN,
@@ -108,8 +115,8 @@ export const photos = {
   /** Hands mobilising a foot. Not shown since 2026-12-05 (client: no foot on the physiotherapy page); kept only as the photo-free home-visit service's fallback key. */
   mobilizacao: {
     src: "/images/servicos/mobilizacao.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Mãos da fisioterapeuta a mobilizar o pé de uma paciente", en: "The physiotherapist’s hands mobilising a patient’s foot" },
     credit: OWN,
     licence: "",
@@ -136,7 +143,7 @@ export const photos = {
   psicologia: {
     src: "/images/servicos/psicologia.jpg",
     width: 2560,
-    height: 1706,
+    height: 1707,
     alt: { pt: "Psicóloga a ouvir uma paciente, sentadas à mesa do consultório", en: "A psychologist listening to a patient across the consulting-room table" },
     credit: OWN,
     licence: "",
@@ -162,8 +169,8 @@ export const photos = {
   },
   equipa: {
     src: "/images/clinica/equipa.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Joana Mota e Daniela Moreira, fisioterapeutas da Fisio Brio", en: "Joana Mota and Daniela Moreira, physiotherapists at Fisio Brio" },
     credit: OWN,
     licence: "",
@@ -171,8 +178,8 @@ export const photos = {
   },
   equipaEntrada: {
     src: "/images/clinica/equipa-entrada.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Joana Mota e Daniela Moreira à entrada da clínica", en: "Joana Mota and Daniela Moreira at the clinic entrance" },
     credit: OWN,
     licence: "",
@@ -180,8 +187,8 @@ export const photos = {
   },
   fachada: {
     src: "/images/clinica/fachada.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Fachada da Fisio Brio em Oldrões, Penafiel", en: "The Fisio Brio building in Oldrões, Penafiel" },
     credit: OWN,
     licence: "",
@@ -189,8 +196,8 @@ export const photos = {
   },
   fachadaFrente: {
     src: "/images/clinica/fachada-frente.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Entrada da Fisio Brio, com o logótipo na montra", en: "The Fisio Brio entrance, with the logo on the window" },
     credit: OWN,
     licence: "",
@@ -198,8 +205,8 @@ export const photos = {
   },
   ginasio: {
     src: "/images/clinica/ginasio.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Sala de exercício com espaldar, bolas e elásticos", en: "The exercise room with wall bars, balls and bands" },
     credit: OWN,
     licence: "",
@@ -207,8 +214,8 @@ export const photos = {
   },
   espaco: {
     src: "/images/clinica/espaco.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Sala de espera e sala de exercício da clínica", en: "The clinic’s waiting area and exercise room" },
     credit: OWN,
     licence: "",
@@ -216,8 +223,8 @@ export const photos = {
   },
   sala: {
     src: "/images/clinica/sala.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Sala de tratamento com marquesa elétrica", en: "A treatment room with an electric table" },
     credit: OWN,
     licence: "",
@@ -225,8 +232,8 @@ export const photos = {
   },
   salaEquipamento: {
     src: "/images/clinica/sala-equipamento.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Sala de tratamento com equipamentos de eletroterapia", en: "A treatment room with electrotherapy equipment" },
     credit: OWN,
     licence: "",
@@ -234,8 +241,8 @@ export const photos = {
   },
   espaldar: {
     src: "/images/clinica/espaldar.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Espaldar com elásticos e caneleiras na sala de exercício", en: "Wall bars with bands and ankle weights in the exercise room" },
     credit: OWN,
     licence: "",
@@ -243,8 +250,8 @@ export const photos = {
   },
   toalhas: {
     src: "/images/clinica/toalhas.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Toalhas enroladas sobre a marquesa, prontas para a consulta", en: "Rolled towels on the table, ready for the appointment" },
     credit: OWN,
     licence: "",
@@ -252,8 +259,8 @@ export const photos = {
   },
   ecografo: {
     src: "/images/clinica/ecografo.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Ecógrafo da clínica", en: "The clinic’s ultrasound scanner" },
     credit: OWN,
     licence: "",
@@ -261,8 +268,8 @@ export const photos = {
   },
   eletroterapia: {
     src: "/images/clinica/eletroterapia.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Aparelho de eletroestimulação sobre a bancada", en: "An electrostimulation device on the counter" },
     credit: OWN,
     licence: "",
@@ -270,8 +277,8 @@ export const photos = {
   },
   rececao: {
     src: "/images/clinica/rececao.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Balcão da receção", en: "The reception desk" },
     credit: OWN,
     licence: "",
@@ -279,8 +286,8 @@ export const photos = {
   },
   bolas: {
     src: "/images/clinica/bolas.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Bolas de exercício na sala de exercício, com o logótipo na montra", en: "Exercise balls in the exercise room, with the logo on the window" },
     credit: OWN,
     licence: "",
@@ -288,8 +295,8 @@ export const photos = {
   },
   salaTratamento: {
     src: "/images/clinica/sala-tratamento.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Sala de tratamento com marquesa e secretária", en: "A treatment room with a treatment table and a desk" },
     credit: OWN,
     licence: "",
@@ -297,8 +304,8 @@ export const photos = {
   },
   anatomia: {
     src: "/images/clinica/anatomia.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Modelo anatómico de um crânio sobre a bancada da sala de tratamento", en: "An anatomical skull model on the treatment-room counter" },
     credit: OWN,
     licence: "",
@@ -307,8 +314,8 @@ export const photos = {
   /* Added 2026-12-05: equipment close-ups and rooms not used before. */
   salaExercicio: {
     src: "/images/clinica/sala-exercicio.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Sala de exercício ampla, com espaldar, bolas e o logótipo na montra", en: "The spacious exercise room, with wall bars, balls and the logo on the window" },
     credit: OWN,
     licence: "",
@@ -316,8 +323,8 @@ export const photos = {
   },
   salaClara: {
     src: "/images/clinica/sala-clara.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Sala de tratamento luminosa, com marquesa e secretária", en: "A bright treatment room with a treatment table and a desk" },
     credit: OWN,
     licence: "",
@@ -325,8 +332,8 @@ export const photos = {
   },
   salaBancada: {
     src: "/images/clinica/sala-bancada.jpg",
-    width: 1800,
-    height: 1200,
+    width: 2560,
+    height: 1707,
     alt: { pt: "Sala de tratamento com bancada e toalhas arrumadas", en: "A treatment room with a counter and neatly stored towels" },
     credit: OWN,
     licence: "",
@@ -334,8 +341,8 @@ export const photos = {
   },
   fachadaLado: {
     src: "/images/clinica/fachada-lado.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Edifício da Fisio Brio visto de lado, com o logótipo na montra", en: "The Fisio Brio building from the side, with the logo on the window" },
     credit: OWN,
     licence: "",
@@ -343,8 +350,8 @@ export const photos = {
   },
   salaTerapias: {
     src: "/images/clinica/sala-terapias.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Sala de terapias com equipamentos BTL e marquesa", en: "The therapy room with BTL equipment and a treatment table" },
     credit: OWN,
     licence: "",
@@ -352,8 +359,8 @@ export const photos = {
   },
   theta: {
     src: "/images/clinica/theta.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Eletroestimulador Chattanooga Theta com os cabos dos quatro canais", en: "The Chattanooga Theta electrical stimulator with its four channel leads" },
     credit: OWN,
     licence: "",
@@ -361,8 +368,8 @@ export const photos = {
   },
   lymphastim: {
     src: "/images/clinica/lymphastim.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Aparelho de pressoterapia BTL Lymphastim", en: "The BTL Lymphastim pressotherapy unit" },
     credit: OWN,
     licence: "",
@@ -370,8 +377,8 @@ export const photos = {
   },
   elasticos: {
     src: "/images/clinica/elasticos.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Espaldar com elásticos, caneleiras, rolos e bolas na sala de exercício", en: "Wall bars with bands, ankle weights, foam rollers and balls in the exercise room" },
     credit: OWN,
     licence: "",
@@ -379,18 +386,19 @@ export const photos = {
   },
   equipaRetrato: {
     src: "/images/clinica/equipa-retrato.jpg",
-    width: 1200,
-    height: 1800,
+    width: 1707,
+    height: 2560,
     alt: { pt: "Joana Mota e Daniela Moreira, lado a lado e sorridentes", en: "Joana Mota and Daniela Moreira side by side, smiling" },
     credit: OWN,
     licence: "",
     source: "",
   },
-  /** Home hero (client's choice, 2026-12-05): Servicos_Pilates_02 at full width (lg+). */
+  /** Home hero (client's choice, 2026-12-05): Servicos_Pilates_02 at full width (lg+).
+   *  3840px wide because the frame is 100vw: a 1920px screen at 2x asks for 3840w. */
   heroPilates: {
     src: "/images/servicos/hero-pilates.jpg",
-    width: 2560,
-    height: 1707,
+    width: 3840,
+    height: 2560,
     alt: { pt: "Fisioterapeuta da Fisio Brio ajoelhada a corrigir o agachamento de uma paciente na sala de exercício", en: "A Fisio Brio physiotherapist kneeling to correct a patient’s squat in the exercise room" },
     credit: OWN,
     licence: "",
@@ -400,8 +408,8 @@ export const photos = {
    *  between the header and the headline. */
   heroPilatesMobile: {
     src: "/images/servicos/hero-pilates-mobile.jpg",
-    width: 1100,
-    height: 1536,
+    width: 2048,
+    height: 2860,
     alt: { pt: "Fisioterapeuta da Fisio Brio ajoelhada a corrigir o agachamento de uma paciente na sala de exercício", en: "A Fisio Brio physiotherapist kneeling to correct a patient’s squat in the exercise room" },
     credit: OWN,
     licence: "",
@@ -447,9 +455,6 @@ export const places = {
     source: "https://commons.wikimedia.org/w/index.php?curid=44360654",
   },
 } satisfies Record<string, Picture>;
-
-/** Third-party pictures that need a credit on /creditos (the clinic’s own photos do not). */
-export const allPictures: Picture[] = [...Object.values(photos), ...Object.values(places)].filter((p) => p.credit !== OWN);
 
 export type PhotoKey = keyof typeof photos;
 export type PlaceKey = keyof typeof places;

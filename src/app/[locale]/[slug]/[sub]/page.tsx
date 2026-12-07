@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[slug]/[
   const area = getSubService(slug, sub);
   if (!area) return {};
   const seo = tr(area.seo, locale as Locale);
-  return pageMetadata({ locale: locale as Locale, path: subServiceHref(area), title: seo.title, description: seo.description });
+  return pageMetadata({ locale: locale as Locale, path: subServiceHref(area), ...seo });
 }
 
 export default async function SubServicePage({ params }: PageProps<"/[locale]/[slug]/[sub]">) {

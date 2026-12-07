@@ -1,5 +1,5 @@
 import type { VisualKey } from "./images";
-import type { L } from "./types";
+import type { L, Seo } from "./types";
 
 /*
  * Areas inside a service, each with its own page at /{service}/{slug}.
@@ -17,7 +17,7 @@ export interface SubService {
   indications: L<string[]>;
   howItWorks: L<{ step: string; text: string }[]>;
   faq: L<{ q: string; a: string }[]>;
-  seo: L<{ title: string; description: string }>;
+  seo: Seo;
   whatsappText: L<string>;
   visual: VisualKey;
   visualDetail: VisualKey;
@@ -65,8 +65,20 @@ export const subServices: SubService[] = [
       ],
     },
     seo: {
-      pt: { title: "Fisioterapia músculo-esquelética em Penafiel", description: "Tratamento da dor lombar, cervical, no ombro, joelho ou anca na Fisio Brio, em Oldrões, Penafiel." },
-      en: { title: "Musculoskeletal physiotherapy in Penafiel", description: "Treatment for lower back, neck, shoulder, knee or hip pain at Fisio Brio in Oldrões, Penafiel." },
+      pt: {
+        title: "Fisioterapia músculo-esquelética em Penafiel",
+        description:
+          "Fisioterapia para dor lombar, cervical, no ombro, no joelho ou na anca, na Fisio Brio, em Oldrões, Penafiel. Avaliação, terapia manual e exercício.",
+        shareTitle: "Fisioterapia músculo-esquelética · Fisio Brio",
+        shareDescription: "Dor lombar, cervical, no ombro, joelho ou anca: avaliação e tratamento em Penafiel.",
+      },
+      en: {
+        title: "Musculoskeletal physiotherapy in Penafiel",
+        description:
+          "Physiotherapy for lower back, neck, shoulder, knee or hip pain at Fisio Brio in Oldrões, Penafiel. Assessment, manual therapy and exercise.",
+        shareTitle: "Musculoskeletal physiotherapy · Fisio Brio",
+        shareDescription: "Lower back, neck, shoulder, knee or hip pain: assessment and treatment in Penafiel.",
+      },
     },
     whatsappText: {
       pt: "Olá! Gostaria de marcar fisioterapia para uma dor músculo-esquelética.",
@@ -114,8 +126,20 @@ export const subServices: SubService[] = [
       ],
     },
     seo: {
-      pt: { title: "Fisioterapia desportiva em Penafiel", description: "Recuperação de lesões desportivas e regresso ao treino na Fisio Brio, em Oldrões, Penafiel." },
-      en: { title: "Sports physiotherapy in Penafiel", description: "Sports injury recovery and return to training at Fisio Brio in Oldrões, Penafiel." },
+      pt: {
+        title: "Fisioterapia desportiva em Penafiel",
+        description:
+          "Recuperação de lesões desportivas e regresso ao treino na Fisio Brio, em Oldrões, Penafiel: avaliação, tratamento e exercício orientado, passo a passo.",
+        shareTitle: "Fisioterapia desportiva · Fisio Brio",
+        shareDescription: "Lesionou-se a treinar? Recuperação e regresso ao treino, passo a passo, em Penafiel.",
+      },
+      en: {
+        title: "Sports physiotherapy in Penafiel",
+        description:
+          "Sports injury recovery and return to training at Fisio Brio in Oldrões, Penafiel: assessment, treatment and guided exercise, step by step.",
+        shareTitle: "Sports physiotherapy · Fisio Brio",
+        shareDescription: "Injured while training? Recovery and return to sport, step by step, in Penafiel.",
+      },
     },
     whatsappText: {
       pt: "Olá! Gostaria de marcar fisioterapia desportiva.",
@@ -163,8 +187,20 @@ export const subServices: SubService[] = [
       ],
     },
     seo: {
-      pt: { title: "Reabilitação pós-operatória em Penafiel", description: "Fisioterapia depois de cirurgia ao joelho, anca, ombro ou coluna na Fisio Brio, em Oldrões, Penafiel, ou ao domicílio." },
-      en: { title: "Post-operative rehabilitation in Penafiel", description: "Physiotherapy after knee, hip, shoulder or spinal surgery at Fisio Brio in Oldrões, Penafiel, or at home." },
+      pt: {
+        title: "Reabilitação pós-operatória em Penafiel",
+        description:
+          "Fisioterapia depois de cirurgia ao joelho, anca, ombro ou coluna, na Fisio Brio, em Oldrões, Penafiel, ou em sua casa. Seguimos as indicações do cirurgião.",
+        shareTitle: "Reabilitação pós-operatória · Fisio Brio",
+        shareDescription: "Foi operado(a)? Fisioterapia após cirurgia ao joelho, anca, ombro ou coluna, na clínica ou em casa.",
+      },
+      en: {
+        title: "Post-operative rehabilitation in Penafiel",
+        description:
+          "Physiotherapy after knee, hip, shoulder or spinal surgery at Fisio Brio in Oldrões, Penafiel, or at home. We follow your surgeon's instructions.",
+        shareTitle: "Post-operative rehab · Fisio Brio",
+        shareDescription: "Had surgery? Physiotherapy after knee, hip, shoulder or spinal surgery, at the clinic or at home.",
+      },
     },
     whatsappText: {
       pt: "Olá! Fui operado(a) e gostaria de marcar reabilitação pós-operatória.",
@@ -182,8 +218,8 @@ export const subServices: SubService[] = [
       en: "The clinic's equipment, used alongside your treatment.",
     },
     intro: {
-      pt: "Além das mãos e do exercício, a Fisio Brio dispõe de equipamentos que podem complementar o tratamento. Usamo-los quando acrescentam algo ao seu caso, nunca como substituto da avaliação e do exercício.\n\nA ecografia permite observar músculos, tendões e articulações durante a consulta. A eletroterapia usa correntes elétricas suaves, por exemplo para o alívio da dor ou para estimular o músculo. A pressoterapia aplica compressão nas pernas com botas próprias.\n\nNa avaliação explicamos se algum destes recursos faz sentido para si e porquê. [CONFIRMAR equipamentos BTL da sala de terapias]",
-      en: "Alongside hands-on work and exercise, Fisio Brio has equipment that can complement treatment. We use it when it adds something to your case, never as a substitute for assessment and exercise.\n\nUltrasound imaging lets us look at muscles, tendons and joints during the appointment. Electrotherapy uses gentle electrical currents, for example to ease pain or stimulate muscle. Pressotherapy applies compression to the legs with dedicated boots.\n\nAt the assessment we explain whether any of these suits you, and why. [CONFIRMAR equipamentos BTL da sala de terapias]",
+      pt: "Além das mãos e do exercício, a Fisio Brio dispõe de equipamentos que podem complementar o tratamento. Usamo-los quando acrescentam algo ao seu caso, nunca como substituto da avaliação e do exercício.\n\nA ecografia permite observar músculos, tendões e articulações durante a consulta. A eletroterapia usa correntes elétricas suaves, por exemplo para o alívio da dor ou para estimular o músculo. A pressoterapia aplica compressão nas pernas com botas próprias.\n\nNa avaliação explicamos se algum destes recursos faz sentido para si e porquê.",
+      en: "Alongside hands-on work and exercise, Fisio Brio has equipment that can complement treatment. We use it when it adds something to your case, never as a substitute for assessment and exercise.\n\nUltrasound imaging lets us look at muscles, tendons and joints during the appointment. Electrotherapy uses gentle electrical currents, for example to ease pain or stimulate muscle. Pressotherapy applies compression to the legs with dedicated boots.\n\nAt the assessment we explain whether any of these suits you, and why.",
     },
     indications: {
       pt: ["Observação de músculos e tendões por ecografia", "Alívio da dor", "Estimulação muscular", "Sensação de pernas pesadas", "Complemento à recuperação de lesões"],
@@ -204,16 +240,28 @@ export const subServices: SubService[] = [
     faq: {
       pt: [
         { q: "A eletroterapia dói?", a: "Não deve doer. Sente um formigueiro ou contração ligeira, e a intensidade é ajustada ao seu conforto." },
-        { q: "Posso marcar só pressoterapia?", a: "Fale connosco: avaliamos primeiro se é indicada para si. [CONFIRMAR se a clínica faz sessões avulsas]" },
+        { q: "Posso marcar só pressoterapia?", a: "Fale connosco: avaliamos primeiro se é indicada para si." },
       ],
       en: [
         { q: "Does electrotherapy hurt?", a: "It shouldn't. You feel a tingling or a light contraction, and the intensity is adjusted to your comfort." },
-        { q: "Can I book pressotherapy on its own?", a: "Get in touch: we first check whether it suits you. [CONFIRMAR se a clínica faz sessões avulsas]" },
+        { q: "Can I book pressotherapy on its own?", a: "Get in touch: we first check whether it suits you." },
       ],
     },
     seo: {
-      pt: { title: "Eletroterapia, pressoterapia e ecografia em Penafiel", description: "Equipamentos de fisioterapia da Fisio Brio, em Oldrões, Penafiel, usados como complemento ao tratamento." },
-      en: { title: "Electrotherapy, pressotherapy and ultrasound in Penafiel", description: "Physiotherapy equipment at Fisio Brio in Oldrões, Penafiel, used alongside treatment." },
+      pt: {
+        title: "Equipamentos de fisioterapia em Penafiel",
+        description:
+          "Ecógrafo, eletroterapia, pressoterapia e material de exercício na Fisio Brio, em Oldrões, Penafiel, usados como complemento ao tratamento manual.",
+        shareTitle: "Os nossos equipamentos · Fisio Brio",
+        shareDescription: "As mãos primeiro, a tecnologia a seguir: ecografia, eletroterapia e pressoterapia em Penafiel.",
+      },
+      en: {
+        title: "Physiotherapy equipment in Penafiel",
+        description:
+          "Ultrasound imaging, electrotherapy, pressotherapy and exercise equipment at Fisio Brio in Oldrões, Penafiel, used alongside hands-on treatment.",
+        shareTitle: "Our equipment · Fisio Brio",
+        shareDescription: "Hands first, technology alongside: ultrasound, electrotherapy and pressotherapy in Penafiel.",
+      },
     },
     whatsappText: {
       pt: "Olá! Gostaria de saber mais sobre os equipamentos de fisioterapia.",

@@ -114,9 +114,9 @@
 /* ── Interactive motion ────────────────────────────────────────────────
  * fx-lift: rises 2px on hover (pointer devices only) and presses in on click.
  *   It owns the element's transition, so don't add transition-* next to it.
- * fx-shine: a soft band of light sweeps across a filled pill on hover, once,
- *   and snaps back unseen when the pointer leaves. --shine sets its colour (white by default;
- *   a cyan tint on white pills). Never on outlined pills at rest. */
+ * fx-shine: kept as a hook on the pills but quiet since 2026-12-07 (trust audit:
+ *   a clinical site, not an agency one — the light sweep across every pill was
+ *   decoration). It only gives the pill its own stacking context. */
 @utility fx-lift {
   transition-property: color, background-color, border-color, box-shadow, translate, scale, rotate;
   transition-duration: 300ms;
@@ -135,28 +135,6 @@
 @utility fx-shine {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: linear-gradient(
-      105deg,
-      transparent 30%,
-      var(--shine, color-mix(in oklab, var(--color-paper) 42%, transparent)) 50%,
-      transparent 70%
-    );
-    translate: -110% 0;
-    pointer-events: none;
-  }
-  @media (hover: hover) {
-    &:hover::after {
-      translate: 110% 0;
-      transition: translate 900ms cubic-bezier(0.45, 0, 0.2, 1);
-    }
-  }
 }
 
 @layer base {
@@ -355,35 +333,19 @@
     transform: scale(1.14);
   }
 }
-/* Photographs open like a curtain when their section comes into view
- * (any .pic-wipe inside, or being, a [data-reveal] part). */
+/* Photographs fade in softly when their section comes into view
+ * (any .pic-wipe inside, or being, a [data-reveal] part). Trust audit
+ * 2026-12-07: the curtain wipe and the scroll parallax (.drift) read as
+ * agency showmanship on a clinic's site; a plain fade, photos held still. */
 .js [data-reveal] .pic-wipe,
 .js .pic-wipe[data-reveal] {
-  clip-path: inset(14% 0 0 0 round var(--radius-frame));
-  transition: clip-path 1100ms var(--ease-soft);
+  opacity: 0;
+  transition: opacity 700ms var(--ease-soft);
   transition-delay: calc(var(--d, 0) * 80ms + 120ms);
 }
 .js [data-reveal].is-in .pic-wipe,
 .js .pic-wipe[data-reveal].is-in {
-  clip-path: inset(0 0 0 0 round var(--radius-frame));
-}
-
-/* Gentle parallax on photographs while they cross the viewport
- * (scroll-driven; browsers without view timelines simply show them still). */
-@supports (animation-timeline: view()) {
-  .drift img {
-    animation: drift linear both;
-    animation-timeline: view();
-    animation-range: cover;
-  }
-}
-@keyframes drift {
-  from {
-    transform: scale(1.12) translateY(-4%);
-  }
-  to {
-    transform: scale(1.12) translateY(4%);
-  }
+  opacity: 1;
 }
 
 /* Scroll-linked motion (view timelines; browsers without them get the still page).
@@ -468,28 +430,9 @@
   }
 }
 
-/* The WhatsApp button sends out a soft cyan ring every few seconds. */
-.pulse-ring::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--color-cyan);
-  opacity: 0;
-  animation: pulse-ring 3.6s var(--ease-soft) 2s infinite;
-}
-@keyframes pulse-ring {
-  0% {
-    scale: 1;
-    opacity: 0.5;
-  }
-  55%,
-  100% {
-    scale: 1.75;
-    opacity: 0;
-  }
-}
+/* .pulse-ring (the WhatsApp button's endless cyan ring) was retired in the
+ * trust audit of 2026-12-07: a button that keeps pulsing pressures people.
+ * The class stays on the button, without effect. */
 
 /* Slow breathing zoom for full-bleed background photos. */
 .breathe {
@@ -615,10 +558,9 @@
   }
   .js [data-reveal] .pic-wipe,
   .js .pic-wipe[data-reveal] {
-    clip-path: none;
+    opacity: 1;
   }
   /* Scroll-driven animations ignore the durations above: switch them off by name. */
-  .drift img,
   .breathe,
   .hero-frame,
   .hero-media,
@@ -629,8 +571,7 @@
   .auto-fill,
   .dash-flow,
   .bob,
-  .route-loader-bar,
-  .pulse-ring::before {
+  .route-loader-bar {
     animation: none !important;
   }
   .js [data-reveal] .star-pop {
@@ -641,8 +582,5 @@
   .fx-lift:active {
     translate: none;
     scale: none;
-  }
-  .fx-shine::after {
-    display: none;
   }
 }

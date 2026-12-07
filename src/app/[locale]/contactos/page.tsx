@@ -189,7 +189,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             <div>
               <dt className="text-small text-soft">{t("footer.complaints")}</dt>
               <dd className="mt-1">
-                <a href={contact.complaintsBookUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-deep underline underline-offset-4">
+                <a href={contact.complaintsBookUrl} target="_blank" rel="noopener noreferrer" className="-my-3 inline-flex min-h-11 items-center font-semibold text-cyan-deep underline underline-offset-4">
                   livroreclamacoes.pt
                 </a>
               </dd>

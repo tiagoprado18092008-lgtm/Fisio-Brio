@@ -103,6 +103,56 @@ export const home = {
     } satisfies L<{ title: string; text: string }[]>,
   },
 
+  /**
+   * Home "what you can expect" (client 2026-12-07, reference: a centred title, an
+   * accordion of four points, three photos). Only true statements: the licence
+   * numbers live on each team profile, nothing here is a promise of results.
+   * `visuals`: two landscape photos stacked, then one tall one; none of them is
+   * used elsewhere on the home page.
+   */
+  advantages: {
+    title: { pt: { light: "O que pode esperar", strong: "da Fisio Brio" }, en: { light: "What you can expect", strong: "from Fisio Brio" } } satisfies Split,
+    visuals: ["rpg", "ginasio", "equipaEntrada"] as VisualKey[],
+    items: {
+      pt: [
+        {
+          title: "Avaliação antes de tratar",
+          text: "A primeira consulta começa por ouvir a sua história e avaliar o movimento. Só depois definimos o tratamento, com objetivos que revemos consigo ao longo do caminho.",
+        },
+        {
+          title: "Um plano feito para si",
+          text: "Nada de protocolos iguais para todos: o plano é ajustado à sua condição, à sua rotina e à forma como evolui de sessão para sessão. Explicamos sempre o que fazemos e porquê.",
+        },
+        {
+          title: "Equipa com cédula profissional",
+          text: "É acompanhado por fisioterapeutas habilitadas, com a cédula profissional indicada no perfil de cada uma. Sabe sempre quem o trata.",
+        },
+        {
+          title: "Várias especialidades, um só lugar",
+          text: "Fisioterapia, RPG, osteopatia, pilates clínico e psicologia na mesma clínica, em Oldrões. Quando o seu caso pede outra abordagem, ela está na porta ao lado.",
+        },
+      ],
+      en: [
+        {
+          title: "Assessment before treatment",
+          text: "Your first appointment starts by listening to your history and assessing how you move. Only then do we plan the treatment, with goals we review with you along the way.",
+        },
+        {
+          title: "A plan made for you",
+          text: "No one-size-fits-all protocols: the plan is adjusted to your condition, your routine and how you progress from session to session. We always explain what we are doing and why.",
+        },
+        {
+          title: "Registered physiotherapists",
+          text: "You are seen by qualified physiotherapists, each with the professional licence number shown on her profile. You always know who is treating you.",
+        },
+        {
+          title: "Several specialities, one place",
+          text: "Physiotherapy, RPG, osteopathy, clinical pilates and psychology in the same clinic in Oldrões. When your case calls for a different approach, it is right next door.",
+        },
+      ],
+    } satisfies L<{ title: string; text: string }[]>,
+  },
+
   homeVisit: {
     title: { pt: { light: "Fisioterapia", strong: "ao domicílio" }, en: { light: "Physiotherapy", strong: "at home" } } satisfies Split,
     text: {
@@ -114,7 +164,7 @@ export const home = {
       en: ["Recovery after surgery", "Older adults and reduced mobility", "Guidance for family and carers"],
     } satisfies L<string[]>,
     /** Shown at the foot of the "how it works" card (the steps come from the service's howItWorks). */
-    area: { pt: "Penafiel e concelhos vizinhos [CONFIRMAR área]", en: "Penafiel and neighbouring areas [CONFIRMAR área]" },
+    area: { pt: "Diga-nos a sua localidade", en: "Tell us where you live" }, // [CONFIRMAR área] — not named until the client confirms
     whatsappText: { pt: "Olá! Gostaria de saber mais sobre fisioterapia ao domicílio.", en: "Hello! I would like to know more about home physiotherapy." },
     more: { pt: "Saber mais sobre o domicílio", en: "More about home visits" },
   },
@@ -122,10 +172,9 @@ export const home = {
   /**
    * Situations people come with (2026-12-04, replaces the age profiles: the
    * shoot has no photos of older adults and the age cards repeated pictures).
-   * Each one has its own photograph, none repeated elsewhere on the home page.
-   * "Depois de uma cirurgia" shows the Theta electrostimulation unit (2026-12-05):
-   * the Fisioterapia card now carries the ultrasound session, so the second
-   * shot of that session would have read as a repeat.
+   * Each one has its own photograph. Client 2026-12-07: shown only on /servicos
+   * (removed from home), and only 4 — one per service: "Depois de uma cirurgia"
+   * was dropped (post-op already sits in the physio areas on that page).
    */
   situations: {
     title: { pt: { light: "O acompanhamento certo", strong: "para cada situação" }, en: { light: "The right care", strong: "for every situation" } } satisfies Split,
@@ -158,14 +207,6 @@ export const home = {
           href: "/osteopatia",
           linkLabel: "Ver Osteopatia",
           visual: "osteopatiaDetalhe",
-        },
-        {
-          id: "cirurgia",
-          label: "Depois de uma cirurgia",
-          text: "Reabilitação depois de uma cirurgia ortopédica, para recuperar o movimento, a força e a confiança no dia a dia.",
-          href: "/fisioterapia/pos-operatoria",
-          linkLabel: "Ver Reabilitação Pós-operatória",
-          visual: "theta",
         },
         {
           id: "ansiedade",
@@ -202,14 +243,6 @@ export const home = {
           visual: "osteopatiaDetalhe",
         },
         {
-          id: "cirurgia",
-          label: "After surgery",
-          text: "Rehabilitation after orthopaedic surgery, to regain movement, strength and confidence in everyday life.",
-          href: "/fisioterapia/pos-operatoria",
-          linkLabel: "See Post-operative Rehabilitation",
-          visual: "theta",
-        },
-        {
           id: "ansiedade",
           label: "Anxiety and stress",
           text: "Confidential psychological support for anxiety, stress and the emotional impact of pain or injury.",
@@ -243,6 +276,21 @@ export const home = {
       pt: "Se já foi nosso paciente, a sua avaliação ajuda outras pessoas a decidir.",
       en: "If you have been a patient of ours, your review helps others decide.",
     },
+    /**
+     * Trust audit 2026-12-07 (client: "melhora esta secção"): beside the rating,
+     * credentials anyone can check. The numbers are filled in from team.ts
+     * (cédulas) and contact.ts (ERS registration): never typed here.
+     */
+    credentials: {
+      pt: {
+        cedulas: { title: "Fisioterapeutas com cédula profissional", detail: "Cédulas n.º {numbers}" },
+        ers: { title: "Clínica registada na ERS", detail: "Entidade Reguladora da Saúde, registo n.º {number}" },
+      },
+      en: {
+        cedulas: { title: "Physiotherapists with a professional licence", detail: "Licence no. {numbers}" },
+        ers: { title: "Registered with the ERS", detail: "Portuguese Health Regulation Authority, registration no. {number}" },
+      },
+    },
   },
 
   faq: {
@@ -261,6 +309,23 @@ export const home = {
       en: "Book on WhatsApp, by phone or online. If you are unsure which speciality is right for you, describe your situation and we will advise.",
     },
     closeTitle: { pt: { light: "Contactos", strong: "e localização" }, en: { light: "Contact", strong: "and location" } } satisfies Split,
+    /** The closing booking card's panel (CtaBand, client 2026-12-07): one row per way to book. */
+    channels: {
+      pt: {
+        heading: "Como prefere marcar?",
+        online: { title: "Marcar online", text: "Escolha o dia e a hora" },
+        whatsapp: { title: "WhatsApp", text: "Respondemos dentro do horário da clínica" },
+        phone: { title: "Telefone" },
+        email: { title: "Email" },
+      },
+      en: {
+        heading: "How would you like to book?",
+        online: { title: "Book online", text: "Choose the day and time" },
+        whatsapp: { title: "WhatsApp", text: "We reply during clinic opening hours" },
+        phone: { title: "Phone" },
+        email: { title: "Email" },
+      },
+    },
     cards: {
       pt: {
         whatsapp: { title: "WhatsApp", text: "Envie-nos uma mensagem. Respondemos dentro do horário da clínica.", action: "Enviar mensagem" },

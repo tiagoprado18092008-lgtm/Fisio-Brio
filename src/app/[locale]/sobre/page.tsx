@@ -23,7 +23,7 @@ import { ReviewsBand } from "@/components/home/ReviewsBand";
 export const generateMetadata = metaFor("sobre");
 
 /**
- * The clinic's rooms as a closed bento grid (captions on hover). Spans are
+ * The clinic's rooms as a closed bento grid (no captions; alt text only). Spans are
  * chosen by each photo's orientation and fill every cell, in order: 4 columns ×
  * 5 rows on desktop, 2 columns × 10 rows on phones.
  */
@@ -170,12 +170,6 @@ export default async function ClinicPage({ params }: PageProps<"/[locale]/sobre"
                       sizes={spanSizes[span]}
                       className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-soft)] group-hover:scale-[1.05]"
                     />
-                    <figcaption
-                      aria-hidden
-                      className="absolute inset-x-2 bottom-2 translate-y-3 glass-light rounded-panel px-4 py-3 text-small font-medium opacity-0 shadow-glass transition-[opacity,translate] duration-500 ease-[var(--ease-soft)] group-hover:translate-y-0 group-hover:opacity-100"
-                    >
-                      {tr(p.alt, locale)}
-                    </figcaption>
                   </figure>
                 </li>
               );

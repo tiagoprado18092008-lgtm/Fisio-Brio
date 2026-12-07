@@ -1,4 +1,4 @@
-import type { ImageSlot, L } from "./types";
+import type { ImageSlot, L, Seo } from "./types";
 import type { VisualKey } from "./images";
 
 /*
@@ -24,7 +24,7 @@ export interface Service {
   faq: L<{ q: string; a: string }[]>;
   professionals: string[]; // team slugs
   whatsappText: L<string>;
-  seo: L<{ title: string; description: string }>;
+  seo: Seo;
   image: ImageSlot;
   /** Open-licence photo shown until the clinic photos exist (content/images.ts). */
   visual: VisualKey;
@@ -185,13 +185,18 @@ export const services: Service[] = [
     },
     seo: {
       pt: {
-        title: "Fisioterapia em Penafiel",
+        title: "Fisioterapia em Penafiel: dor e lesões",
         description:
-          "Fisioterapia em Oldrões, Penafiel: avaliação e tratamento da dor lombar e cervical, lesões desportivas, tendinopatias e recuperação pós-cirúrgica. Marque online.",
+          "Fisioterapia em Oldrões, Penafiel: avaliação e tratamento da dor lombar e cervical, lesões desportivas, tendinopatias e recuperação depois de uma cirurgia.",
+        shareTitle: "Fisioterapia em Penafiel · Fisio Brio",
+        shareDescription: "Dor nas costas ou no pescoço, uma lesão ou uma cirurgia? Avaliamos e tratamos cada caso.",
       },
       en: {
-        "title": "Physiotherapy in Penafiel",
-        "description": "Physiotherapy in Oldrões, Penafiel: assessment and treatment of lower back and neck pain, sports injuries, tendinopathies and post-surgery recovery. Book online."
+        title: "Physiotherapy in Penafiel: pain and injuries",
+        description:
+          "Physiotherapy in Oldrões, Penafiel: assessment and treatment of lower back and neck pain, sports injuries, tendinopathies and recovery after surgery.",
+        shareTitle: "Physiotherapy in Penafiel · Fisio Brio",
+        shareDescription: "Back or neck pain, an injury or recovering from surgery? We assess and treat each case.",
       },
     },
     image: img("fisioterapia", "Sessão de fisioterapia na Fisio Brio", "Physiotherapy session at Fisio Brio"),
@@ -309,13 +314,18 @@ export const services: Service[] = [
     },
     seo: {
       pt: {
-        title: "RPG — Reeducação Postural Global em Penafiel",
+        title: "RPG – Reeducação Postural Global em Penafiel",
         description:
           "RPG em Oldrões, Penafiel: trabalho postural por cadeias musculares para alterações posturais, escoliose e dores de coluna recorrentes. Sessões individuais.",
+        shareTitle: "RPG – Reeducação Postural Global · Fisio Brio",
+        shareDescription: "Postura, escoliose e dores de coluna que voltam: sessões individuais de RPG em Penafiel.",
       },
       en: {
-        "title": "Global Postural Reeducation (GPR) in Penafiel",
-        "description": "Global Postural Reeducation in Oldrões, Penafiel: postural work through muscle chains for postural changes, scoliosis and recurring back pain. One-to-one sessions."
+        title: "Global Postural Reeducation (GPR) in Penafiel",
+        description:
+          "Global Postural Reeducation in Oldrões, Penafiel: work on muscle chains for posture problems, scoliosis and recurring back pain. One-to-one sessions.",
+        shareTitle: "Global Postural Reeducation · Fisio Brio",
+        shareDescription: "Posture, scoliosis and back pain that keeps coming back: one-to-one GPR sessions in Penafiel.",
       },
     },
     image: img("rpg", "Sessão de Reeducação Postural Global", "Global Postural Reeducation session"),
@@ -433,13 +443,18 @@ export const services: Service[] = [
     },
     seo: {
       pt: {
-        title: "Osteopatia em Penafiel",
+        title: "Osteopatia em Penafiel: dor e mobilidade",
         description:
           "Osteopatia em Oldrões, Penafiel: terapia manual para dores lombares e cervicais, cefaleias de tensão e limitações de mobilidade. Marque a sua consulta.",
+        shareTitle: "Osteopatia em Penafiel · Fisio Brio",
+        shareDescription: "Terapia manual para dores lombares e cervicais, dores de cabeça de tensão e falta de mobilidade.",
       },
       en: {
-        "title": "Osteopathy in Penafiel",
-        "description": "Osteopathy in Oldrões, Penafiel: manual therapy for lower back and neck pain, tension headaches and restricted mobility. Book your appointment."
+        title: "Osteopathy in Penafiel: pain and mobility",
+        description:
+          "Osteopathy in Oldrões, Penafiel: manual therapy for lower back and neck pain, tension headaches and restricted mobility. Book your appointment.",
+        shareTitle: "Osteopathy in Penafiel · Fisio Brio",
+        shareDescription: "Manual therapy for lower back and neck pain, tension headaches and restricted movement.",
       },
     },
     image: img("osteopatia", "Consulta de osteopatia na Fisio Brio", "Osteopathy appointment at Fisio Brio"),
@@ -556,11 +571,16 @@ export const services: Service[] = [
       pt: {
         title: "Osteopatia Pediátrica em Penafiel",
         description:
-          "Osteopatia pediátrica em Oldrões, Penafiel: abordagem manual suave para bebés e crianças, em complemento ao pediatra. Torcicolo, assimetrias cranianas e postura.",
+          "Osteopatia pediátrica em Penafiel: abordagem manual suave para bebés e crianças, em complemento ao pediatra. Torcicolo, assimetrias cranianas e postura.",
+        shareTitle: "Osteopatia pediátrica · Fisio Brio",
+        shareDescription: "Abordagem manual suave para bebés e crianças, em complemento ao pediatra. Em Penafiel.",
       },
       en: {
-        "title": "Paediatric Osteopathy in Penafiel",
-        "description": "Paediatric osteopathy in Oldrões, Penafiel: a gentle manual approach for babies and children, alongside the paediatrician. Torticollis, head shape asymmetry and posture."
+        title: "Paediatric Osteopathy in Penafiel",
+        description:
+          "Paediatric osteopathy in Penafiel: a gentle manual approach for babies and children, alongside the paediatrician. Torticollis, head shape asymmetry, posture.",
+        shareTitle: "Paediatric osteopathy · Fisio Brio",
+        shareDescription: "A gentle manual approach for babies and children, alongside the paediatrician. In Penafiel.",
       },
     },
     image: img("osteopatia-pediatrica", "Consulta de osteopatia pediátrica", "Paediatric osteopathy appointment"),
@@ -577,8 +597,8 @@ export const services: Service[] = [
       en: "Physiotherapy in your own home, for people who cannot travel to the clinic.",
     },
     intro: {
-      pt: "Quando sair de casa não é possível, ou é demasiado difícil, levamos a fisioterapia até si. É uma resposta pensada para quem está a recuperar de uma cirurgia, para pessoas mais velhas e para quem tem mobilidade reduzida.\n\nO tratamento em casa tem uma vantagem: trabalhamos no ambiente onde a pessoa vive. Podemos treinar as transferências da cama para a cadeira, o subir e descer escadas ou a marcha no corredor, e adaptar os exercícios ao espaço e ao material disponíveis.\n\nIncluímos também a família ou o cuidador, com orientações simples para o dia a dia. Deslocamo-nos em Penafiel e nos concelhos vizinhos [CONFIRMAR área].",
-      en: "When leaving home is not possible, or is too difficult, we bring physiotherapy to you. It is designed for people recovering from surgery, older people and anyone with reduced mobility.\n\nTreatment at home has one advantage: we work in the place where the person lives. We can practise getting from the bed to a chair, going up and down stairs or walking along the hallway, and adapt the exercises to the space and equipment available.\n\nWe also involve the family or carer, with simple advice for everyday life. We travel within Penafiel and neighbouring municipalities [CONFIRMAR área].",
+      pt: "Quando sair de casa não é possível, ou é demasiado difícil, levamos a fisioterapia até si. É uma resposta pensada para quem está a recuperar de uma cirurgia, para pessoas mais velhas e para quem tem mobilidade reduzida.\n\nO tratamento em casa tem uma vantagem: trabalhamos no ambiente onde a pessoa vive. Podemos treinar as transferências da cama para a cadeira, o subir e descer escadas ou a marcha no corredor, e adaptar os exercícios ao espaço e ao material disponíveis.\n\nIncluímos também a família ou o cuidador, com orientações simples para o dia a dia. Diga-nos a sua localidade e confirmamos se chegamos até si.",
+      en: "When leaving home is not possible, or is too difficult, we bring physiotherapy to you. It is designed for people recovering from surgery, older people and anyone with reduced mobility.\n\nTreatment at home has one advantage: we work in the place where the person lives. We can practise getting from the bed to a chair, going up and down stairs or walking along the hallway, and adapt the exercises to the space and equipment available.\n\nWe also involve the family or carer, with simple advice for everyday life. Tell us your town and we will confirm whether we can reach you.",
     },
     indications: {
       pt: [
@@ -644,7 +664,7 @@ export const services: Service[] = [
       pt: [
         {
           q: "Em que zonas fazem domicílios?",
-          a: "Deslocamo-nos em Penafiel e nos concelhos vizinhos [CONFIRMAR área]. Envie-nos uma mensagem com a sua localidade e confirmamos.",
+          a: "Envie-nos uma mensagem com a sua localidade e confirmamos se chegamos até si.",
         },
         {
           q: "Preciso de ter algum material em casa?",
@@ -658,7 +678,7 @@ export const services: Service[] = [
       en: [
         {
           "q": "Which areas do you cover for home visits?",
-          "a": "We travel within Penafiel and neighbouring municipalities [CONFIRMAR área]. Send us a message with your town and we will confirm."
+          "a": "Send us a message with your town and we will confirm whether we can reach you."
         },
         {
           "q": "Do I need any equipment at home?",
@@ -679,11 +699,16 @@ export const services: Service[] = [
       pt: {
         title: "Fisioterapia ao Domicílio em Penafiel",
         description:
-          "Fisioterapia ao domicílio em Penafiel e concelhos vizinhos: recuperação pós-operatória, seniores e mobilidade reduzida, no conforto de sua casa.",
+          "Fisioterapia ao domicílio a partir da Fisio Brio, em Oldrões, Penafiel: recuperação depois de uma cirurgia, seniores e mobilidade reduzida, em sua casa.",
+        shareTitle: "Fisioterapia ao domicílio · Fisio Brio",
+        shareDescription: "A fisioterapia vai até sua casa: recuperação após cirurgia, seniores e mobilidade reduzida.",
       },
       en: {
-        "title": "Home Physiotherapy in Penafiel",
-        "description": "Home physiotherapy in Penafiel and neighbouring areas: post-surgery recovery, older people and reduced mobility, in the comfort of your own home."
+        title: "Home Physiotherapy in Penafiel",
+        description:
+          "Home physiotherapy from Fisio Brio in Oldrões, Penafiel: recovery after surgery, older people and reduced mobility, in your own home.",
+        shareTitle: "Home physiotherapy · Fisio Brio",
+        shareDescription: "Physiotherapy comes to you: recovery after surgery, older people and reduced mobility.",
       },
     },
     image: img("fisioterapia-ao-domicilio", "Fisioterapia ao domicílio", "Home physiotherapy"),
@@ -704,8 +729,8 @@ export const services: Service[] = [
       en: "Mat pilates guided by a physiotherapist and adapted to each person's condition.",
     },
     intro: {
-      pt: "O pilates clínico é pilates de solo orientado por um fisioterapeuta. Usa os princípios do método Pilates (controlo, respiração, estabilidade e mobilidade) e adapta cada exercício à condição de quem o faz.\n\nAntes de começar, fazemos uma avaliação para conhecer a sua história, as suas queixas e os seus objetivos. É isso que nos permite escolher os exercícios certos, as progressões e as adaptações de que precisa.\n\nÉ uma forma segura de voltar a mexer-se com regularidade, seja depois de uma lesão, durante a gravidez ou para manter o corpo ativo ao longo dos anos. Formato das aulas (individual ou em grupo, número de pessoas): [CONFIRMAR].",
-      en: "Clinical pilates is mat pilates guided by a physiotherapist. It uses the principles of the Pilates method (control, breathing, stability and mobility) and adapts each exercise to the condition of the person doing it.\n\nBefore you start, we carry out an assessment to understand your history, your complaints and your goals. That is what lets us choose the right exercises, progressions and adaptations for you.\n\nIt is a safe way to get moving regularly again, whether after an injury, during pregnancy or to stay active over the years. Class format (one-to-one or group, number of people): [CONFIRMAR].",
+      pt: "O pilates clínico é pilates de solo orientado por um fisioterapeuta. Usa os princípios do método Pilates (controlo, respiração, estabilidade e mobilidade) e adapta cada exercício à condição de quem o faz.\n\nAntes de começar, fazemos uma avaliação para conhecer a sua história, as suas queixas e os seus objetivos. É isso que nos permite escolher os exercícios certos, as progressões e as adaptações de que precisa.\n\nÉ uma forma segura de voltar a mexer-se com regularidade, seja depois de uma lesão, durante a gravidez ou para manter o corpo ativo ao longo dos anos. O formato das aulas é combinado consigo na primeira consulta.",
+      en: "Clinical pilates is mat pilates guided by a physiotherapist. It uses the principles of the Pilates method (control, breathing, stability and mobility) and adapts each exercise to the condition of the person doing it.\n\nBefore you start, we carry out an assessment to understand your history, your complaints and your goals. That is what lets us choose the right exercises, progressions and adaptations for you.\n\nIt is a safe way to get moving regularly again, whether after an injury, during pregnancy or to stay active over the years. The class format is agreed with you at the first appointment.",
     },
     indications: {
       pt: [
@@ -806,13 +831,18 @@ export const services: Service[] = [
     },
     seo: {
       pt: {
-        title: "Pilates Clínico em Penafiel",
+        title: "Pilates clínico com fisioterapeuta em Penafiel",
         description:
           "Pilates clínico em Oldrões, Penafiel, orientado por fisioterapeuta: dor lombar, postura, gravidez e pós-parto, prevenção de lesões e equilíbrio em seniores.",
+        shareTitle: "Pilates clínico · Fisio Brio",
+        shareDescription: "Pilates orientado por fisioterapeuta: dor lombar, postura, gravidez, pós-parto e equilíbrio.",
       },
       en: {
-        "title": "Clinical Pilates in Penafiel",
-        "description": "Clinical pilates in Oldrões, Penafiel, guided by a physiotherapist: lower back pain, posture, pregnancy and postnatal recovery, injury prevention and balance in older people."
+        title: "Physio-led clinical pilates in Penafiel",
+        description:
+          "Clinical pilates in Oldrões, Penafiel, guided by a physiotherapist: lower back pain, posture, pregnancy and postnatal recovery, injury prevention and balance.",
+        shareTitle: "Clinical pilates · Fisio Brio",
+        shareDescription: "Pilates guided by a physiotherapist: lower back pain, posture, pregnancy, postnatal and balance.",
       },
     },
     image: img("pilates-clinico", "Aula de pilates clínico", "Clinical pilates class"),
@@ -829,8 +859,8 @@ export const services: Service[] = [
       en: "Psychological support in a safe space to talk about what weighs on you.",
     },
     intro: {
-      pt: "A psicologia oferece um espaço seguro e confidencial para falar do que pesa: a ansiedade, o stress, as mudanças de humor ou uma fase da vida mais difícil.\n\nNa Fisio Brio, a psicologia integra uma visão global da saúde: a dor persistente, uma lesão que obriga a parar ou uma recuperação prolongada afetam também o bem-estar emocional, e esse impacto merece acompanhamento.\n\nAs consultas são marcadas com tempo, num ambiente calmo, e o acompanhamento é definido em conjunto consigo. Faixas etárias acompanhadas: [CONFIRMAR].",
-      en: "Psychology offers a safe, confidential space to talk about what weighs on you: anxiety, stress, changes in mood or a harder stage of life.\n\nAt Fisio Brio, psychology is part of a whole-person view of health: persistent pain, an injury that forces you to stop or a long recovery also affect emotional wellbeing, and that impact deserves support.\n\nAppointments are unhurried, in a calm setting, and the support is planned together with you. Age groups seen: [CONFIRMAR].",
+      pt: "A psicologia oferece um espaço seguro e confidencial para falar do que pesa: a ansiedade, o stress, as mudanças de humor ou uma fase da vida mais difícil.\n\nNa Fisio Brio, a psicologia integra uma visão global da saúde: a dor persistente, uma lesão que obriga a parar ou uma recuperação prolongada afetam também o bem-estar emocional, e esse impacto merece acompanhamento.\n\nAs consultas são marcadas com tempo, num ambiente calmo, e o acompanhamento é definido em conjunto consigo.",
+      en: "Psychology offers a safe, confidential space to talk about what weighs on you: anxiety, stress, changes in mood or a harder stage of life.\n\nAt Fisio Brio, psychology is part of a whole-person view of health: persistent pain, an injury that forces you to stop or a long recovery also affect emotional wellbeing, and that impact deserves support.\n\nAppointments are unhurried, in a calm setting, and the support is planned together with you.",
     },
     indications: {
       pt: [
@@ -902,7 +932,7 @@ export const services: Service[] = [
         },
         {
           q: "Quanto tempo dura uma consulta?",
-          a: "[CONFIRMAR duração]. Na primeira consulta explicamos como funciona o acompanhamento.",
+          a: "Na primeira consulta explicamos a duração das sessões e como funciona o acompanhamento.",
         },
         {
           q: "Preciso de estar numa situação grave para procurar ajuda?",
@@ -916,7 +946,7 @@ export const services: Service[] = [
         },
         {
           "q": "How long is an appointment?",
-          "a": "[CONFIRMAR duração]. At the first appointment we explain how the support works."
+          "a": "At the first appointment we explain how long sessions last and how the support works."
         },
         {
           "q": "Does it have to be serious before I seek help?",
@@ -931,13 +961,18 @@ export const services: Service[] = [
     },
     seo: {
       pt: {
-        title: "Psicologia em Penafiel",
+        title: "Consultas de psicologia em Penafiel",
         description:
           "Consultas de psicologia em Oldrões, Penafiel: ansiedade, stress, alterações do humor e adaptação à dor crónica ou a uma lesão. Espaço seguro e confidencial.",
+        shareTitle: "Psicologia · Fisio Brio",
+        shareDescription: "Ansiedade, stress, humor em baixo ou viver com dor crónica: um espaço seguro e confidencial.",
       },
       en: {
-        "title": "Psychology in Penafiel",
-        "description": "Psychology appointments in Oldrões, Penafiel: anxiety, stress, mood changes and adjusting to chronic pain or an injury. A safe, confidential space."
+        title: "Psychology appointments in Penafiel",
+        description:
+          "Psychology appointments in Oldrões, Penafiel: anxiety, stress, mood changes and adjusting to chronic pain or an injury. A safe, confidential space.",
+        shareTitle: "Psychology · Fisio Brio",
+        shareDescription: "Anxiety, stress, low mood or living with chronic pain: a safe, confidential space.",
       },
     },
     image: img("psicologia", "Consultório de psicologia da Fisio Brio", "Fisio Brio psychology room"),

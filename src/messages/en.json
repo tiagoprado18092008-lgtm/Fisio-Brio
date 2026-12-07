@@ -1,7 +1,9 @@
 {
   "meta": {
-    "siteDescription": "Physiotherapy, osteopathy, clinical pilates and psychology clinic in Oldrões, Penafiel. At the clinic or at home. Book online, on WhatsApp or by phone.",
-    "siteTitle": "Fisio Brio — Physiotherapy, Osteopathy and Pilates in Penafiel"
+    "siteDescription": "Physiotherapy, GPR, osteopathy, clinical pilates and psychology clinic in Oldrões, Penafiel. At the clinic or at home. Book on WhatsApp or by phone.",
+    "shareTitle": "Fisio Brio · Physiotherapy in Penafiel",
+    "shareDescription": "Physiotherapy, osteopathy, clinical pilates and psychology in Oldrões. At the clinic or at home.",
+    "siteTitle": "Fisio Brio — Physiotherapy, Osteopathy, Pilates in Penafiel"
   },
   "a11y": {
     "skip": "Skip to content",
@@ -62,7 +64,7 @@
     "insurance": "Insurance"
   },
   "footer": {
-    "tagline": "Physiotherapy, osteopathy, clinical pilates and psychology in Oldrões, Penafiel.",
+    "tagline": "Physiotherapy clinic in Penafiel.",
     "services": "Services",
     "follow": "Follow us",
     "nif": "VAT",
@@ -70,17 +72,19 @@
     "complaints": "Complaints Book",
     "privacy": "Privacy",
     "cookies": "Cookies",
-    "credit": "Website by",
-    "imageCredits": "Image credits",
+    "credit": "Developed by",
     "cookieSettings": "Cookie settings",
     "legal": "Legal notice",
     "clinic": "The Clinic",
     "statementLight": "We care for you,",
     "statementStrong": "with brio.",
-    "pages": "Pages"
+    "pages": "Pages",
+    "contacts": "Contact",
+    "rights": "All rights reserved.",
+    "hours": "Hours"
   },
   "cookies": {
-    "text": "We use cookies to measure visits and improve the clinic's ads. We only turn them on if you accept.",
+    "text": "We count visits without cookies and without knowing who you are. Google's cookies, which measure the clinic's ads, are only turned on if you accept.",
     "accept": "Accept",
     "reject": "Decline",
     "more": "Learn more"
@@ -94,7 +98,7 @@
     "services": "Services",
     "notFound": "This page doesn't exist or has moved.",
     "whoTreats": "Who treats you",
-    "toConfirm": "To be confirmed by the clinic",
+    "whoOnBooking": "When you book, we tell you who will be treating you.",
     "indications": "Who it is for",
     "benefits": "What to expect",
     "how": "How it works",
@@ -103,9 +107,6 @@
     "servicesOf": "Services",
     "team": "Team",
     "openNow": "Now",
-    "licence": "Licence",
-    "recoloured": "recoloured to the brand colours",
-    "source": "Source",
     "cedula": "Professional licence",
     "areas": "{service}: areas",
     "learnMore": "Learn more",

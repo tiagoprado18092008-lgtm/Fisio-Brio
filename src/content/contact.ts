@@ -36,7 +36,7 @@ export const contact = {
   /** Google Business profile (reviews). */
   googleProfileUrl: "[CONFIRMAR link do perfil]",
   complaintsBookUrl: "https://www.livroreclamacoes.pt/Inicio/",
-  ersRegistration: "[CONFIRMAR]",
+  ersRegistration: "E161766", // client 2026-12-07
   modalities: {
     pt: ["Presencial na clínica", "Ao domicílio"],
     en: ["At the clinic", "At home"],
@@ -88,3 +88,33 @@ export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
 export const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
   fullAddress,
 )}`;
+
+/** WhatsApp chat widget (WhatsAppFloat): greeting and quick replies. */
+export const whatsappChat = {
+  pt: {
+    name: "Fisio Brio",
+    sub: "WhatsApp",
+    greet: "Olá. Em que podemos ajudar?",
+    placeholder: "Escreva a sua mensagem…",
+    send: "Enviar",
+    close: "Fechar",
+    quick: [
+      { label: "Marcar consulta", text: "Olá! Gostaria de marcar uma consulta." },
+      { label: "Saber preços", text: "Olá! Gostaria de saber os preços das consultas." },
+      { label: "Tenho outra questão", text: "Olá! Tenho uma questão." },
+    ],
+  },
+  en: {
+    name: "Fisio Brio",
+    sub: "WhatsApp",
+    greet: "Hello. How can we help?",
+    placeholder: "Type your message…",
+    send: "Send",
+    close: "Close",
+    quick: [
+      { label: "Book an appointment", text: "Hello! I would like to book an appointment." },
+      { label: "Prices", text: "Hello! I would like to know your prices." },
+      { label: "Another question", text: "Hello! I have a question." },
+    ],
+  },
+} as const;

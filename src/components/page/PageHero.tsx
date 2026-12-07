@@ -5,6 +5,7 @@ import type { Picture } from "@/content/images";
 import type { ImageSlot, Locale } from "@/content/types";
 import { tr } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
+import { longestWord } from "@/lib/text";
 import { Breadcrumb } from "./Breadcrumb";
 
 /**
@@ -41,6 +42,9 @@ export async function PageHero({
   const t = await getTranslations({ locale });
   const src = slot?.ready ? slot.src : picture?.src;
   const alt = slot?.ready ? tr(slot.alt, locale) : picture ? tr(picture.alt, locale) : "";
+  // Long titles take the smaller size; one long word only on phones, where it
+  // would otherwise be cut by the .mask-line reveal (EN "Physiotherapy").
+  const size = title.length > 24 ? "text-head" : longestWord(title) > 12 ? "text-head sm:text-display" : "text-display";
 
   return (
     <section aria-labelledby="page-title" className="bg-shell">
@@ -73,7 +77,7 @@ export async function PageHero({
                 id="page-title"
                 className={cn(
                   "max-w-[18ch] text-on-ink",
-                  title.length > 24 ? "text-head" : "text-display",
+                  size,
                   "leading-[1.02] font-bold tracking-[-0.035em] text-balance",
                 )}
               >
@@ -89,7 +93,7 @@ export async function PageHero({
       ) : (
         <div className={cn("frame pt-8 pb-16 lg:pt-12 lg:pb-24", aside && "grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16")}>
           <div>
-            <h1 id="page-title" className={cn("text-ink", title.length > 24 ? "text-head" : "text-display", "leading-[1.02] font-bold tracking-[-0.035em] text-balance")}>
+            <h1 id="page-title" className={cn("text-ink", size, "leading-[1.02] font-bold tracking-[-0.035em] text-balance")}>
               <span className="mask-line">
                 <span>{title}</span>
               </span>

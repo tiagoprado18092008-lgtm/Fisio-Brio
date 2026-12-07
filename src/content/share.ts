@@ -1,0 +1,66 @@
+import type { L } from "./types";
+
+/*
+ * Share images (og:image) — what WhatsApp, Facebook, LinkedIn and X show above
+ * a shared link. 1200×630 JPEGs in /public/og/, made from the clinic's own
+ * photos by `node scripts/og-images.mjs` (photo + logo card + cyan bar; the
+ * subject kept central because WhatsApp's small preview is a centred square).
+ * One per page, never the same photo twice. Pages not listed (legal pages)
+ * and home physiotherapy, whose page has no photos, use the brand card.
+ * When an image changes, give the file a new name: WhatsApp and Facebook cache
+ * previews by URL.
+ */
+
+export interface ShareImage {
+  src: string;
+  alt: L<string>;
+}
+
+const img = (src: string, pt: string, en: string): ShareImage => ({ src, alt: { pt, en } });
+
+/** The brand card: logo on the light ground, no photo. */
+export const brandShareImage = img(
+  "/og/marca.jpg",
+  "Logótipo da Fisio Brio — fisioterapia, saúde, bem-estar",
+  "Fisio Brio logo — physiotherapy, health, wellbeing",
+);
+
+/** Share image by page path (as in `pageMetadata`'s `path`). */
+export const shareImages: Record<string, ShareImage> = {
+  "/": img(
+    "/og/inicio.jpg",
+    "Fisioterapeuta da Fisio Brio a tratar a cervical de um paciente",
+    "A Fisio Brio physiotherapist treating a patient's neck",
+  ),
+  "/servicos": img("/og/servicos.jpg", "Sala de exercício da Fisio Brio, com bolas e espaldar", "The Fisio Brio exercise room, with balls and wall bars"),
+  "/fisioterapia": img("/og/fisioterapia.jpg", "Fisioterapia com ultrassom na coxa", "Physiotherapy with ultrasound on the thigh"),
+  "/rpg": img("/og/rpg.jpg", "Fisioterapeuta a avaliar a postura da coluna de um paciente", "A physiotherapist assessing a patient's spinal posture"),
+  "/osteopatia": img("/og/osteopatia.jpg", "Osteopatia: terapia manual no tórax e na cervical", "Osteopathy: hands-on treatment of the chest and neck"),
+  "/osteopatia-pediatrica": img("/og/osteopatia-pediatrica.jpg", "Osteopatia pediátrica suave num bebé", "Gentle paediatric osteopathy with a baby"),
+  "/fisioterapia-ao-domicilio": brandShareImage,
+  "/pilates-clinico": img(
+    "/og/pilates-clinico.jpg",
+    "Fisioterapeuta a orientar um agachamento no pilates clínico",
+    "A physiotherapist guiding a squat in clinical pilates",
+  ),
+  "/psicologia": img("/og/psicologia.jpg", "Consulta de psicologia na Fisio Brio", "A psychology appointment at Fisio Brio"),
+  "/fisioterapia/musculo-esqueletica": img(
+    "/og/musculo-esqueletica.jpg",
+    "Fisioterapeuta a tratar o ombro e o pescoço de um paciente",
+    "A physiotherapist treating a patient's shoulder and neck",
+  ),
+  "/fisioterapia/desportiva": img(
+    "/og/desportiva.jpg",
+    "Elásticos, rolos e espaldar para o regresso ao treino",
+    "Resistance bands, foam rollers and wall bars for returning to training",
+  ),
+  "/fisioterapia/pos-operatoria": img("/og/pos-operatoria.jpg", "Pressoterapia nas pernas durante a recuperação", "Pressotherapy on the legs during recovery"),
+  "/fisioterapia/equipamentos": img(
+    "/og/equipamentos.jpg",
+    "Sala de terapias da Fisio Brio com os equipamentos",
+    "The Fisio Brio therapy room and its equipment",
+  ),
+  "/equipa": img("/og/equipa.jpg", "Joana Mota e Daniela Moreira, a equipa da Fisio Brio", "Joana Mota and Daniela Moreira, the Fisio Brio team"),
+  "/sobre": img("/og/clinica.jpg", "Interior da Fisio Brio, em Oldrões, Penafiel", "Inside Fisio Brio in Oldrões, Penafiel"),
+  "/contactos": img("/og/contactos.jpg", "Entrada da Fisio Brio, em Oldrões, Penafiel", "The Fisio Brio entrance in Oldrões, Penafiel"),
+};

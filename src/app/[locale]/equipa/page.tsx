@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { whatsappUrl } from "@/content/contact";
 import { photos } from "@/content/images";
 import { teamPage } from "@/content/pages";
-import { getService, serviceHref, services } from "@/content/services";
+import { getService, serviceHref } from "@/content/services";
 import { team } from "@/content/team";
 import type { Locale } from "@/content/types";
 import { tr } from "@/lib/i18n";
@@ -42,7 +42,6 @@ export default async function TeamPage({ params }: PageProps<"/[locale]/equipa">
       <section aria-label={page.title} className="bg-paper py-20 lg:py-28">
         <div className="frame grid gap-24 lg:gap-32">
           {team.map((m, i) => {
-            const own = services.filter((s) => s.professionals.includes(m.slug));
             const flip = i % 2 === 1;
             return (
               <article key={m.slug} id={m.slug} aria-labelledby={`${m.slug}-name`} className="grid scroll-mt-32 items-center gap-10 lg:grid-cols-2 lg:gap-20">
@@ -79,26 +78,6 @@ export default async function TeamPage({ params }: PageProps<"/[locale]/equipa">
                   <p {...rv(2)} className="mt-6 max-w-[56ch] text-lead leading-relaxed text-soft">
                     {tr(m.bio, locale)}
                   </p>
-                  {own.length > 0 && (
-                    <div {...rv(3)} className="mt-8">
-                      <p className="text-small font-semibold text-soft">{tr(teamPage.areas, locale)}</p>
-                      <ul className="mt-3 flex flex-wrap gap-2">
-                        {own.map((s) => (
-                          <li key={s.slug}>
-                            <Link
-                              href={serviceHref(s.slug)}
-                              className="group fx-lift inline-flex min-h-11 items-center gap-2.5 rounded-full bg-mist py-1.5 pr-4 pl-1.5 text-ui font-medium text-ink hover:bg-cyan"
-                            >
-                              <span className="inline-flex size-8 items-center justify-center rounded-full bg-paper text-cyan-deep">
-                                <ServiceIcon name={s.icon} className="size-4" />
-                              </span>
-                              {tr(s.title, locale).split(" — ")[0]}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
                   <div {...rv(4)} className="mt-9">
                     <Button
                       href={whatsappUrl(tr(teamPage.bookText, locale).replace("{name}", m.name))}

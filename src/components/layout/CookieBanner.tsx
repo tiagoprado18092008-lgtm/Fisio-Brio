@@ -5,7 +5,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { Link } from "@/i18n/navigation";
 import { REOPEN_EVENT, readConsent, writeConsent } from "@/lib/consent";
 
-/** RGPD notice on a white card: accept or decline; nothing is measured until accepted. */
+/**
+ * RGPD notice on a white card: accept or decline Google's cookies (GTM,
+ * Analytics, Maps). The cookieless Umami visit count runs either way.
+ */
 export function CookieBanner({
   labels,
 }: {

@@ -1,4 +1,4 @@
-import type { L } from "./types";
+import type { L, Seo } from "./types";
 
 /*
  * Inner pages. Every text a page shows lives here (CMS-ready), in PT and EN.
@@ -7,12 +7,13 @@ import type { L } from "./types";
  * the GDPR (RGPD) structure but still need a lawyer's sign-off.
  */
 
-type Seo = L<{ title: string; description: string }>;
 type Section = { title: string; paragraphs: string[] };
 
-const seo = (pt: [string, string], en: [string, string]): Seo => ({
-  pt: { title: pt[0], description: pt[1] },
-  en: { title: en[0], description: en[1] },
+/** [Google title, Google description, WhatsApp title?, WhatsApp description?] — see `SeoText`. */
+type SeoRow = [title: string, description: string, shareTitle?: string, shareDescription?: string];
+const seo = (pt: SeoRow, en: SeoRow): Seo => ({
+  pt: { title: pt[0], description: pt[1], shareTitle: pt[2], shareDescription: pt[3] },
+  en: { title: en[0], description: en[1], shareTitle: en[2], shareDescription: en[3] },
 });
 const l = <T,>(pt: T, en: T): L<T> => ({ pt, en });
 
@@ -36,8 +37,18 @@ export const pages = {
       "Physiotherapy, osteopathy, clinical pilates and psychology in Oldrões, Penafiel, with a young, close-knit team.",
     ),
     seo: seo(
-      ["A Clínica", "Conheça a Fisio Brio em Oldrões, Penafiel: quem somos, o espaço, a classificação no Google e como trabalhar connosco."],
-      ["The Clinic", "Get to know Fisio Brio in Oldrões, Penafiel: who we are, the space, our Google rating and how to work with us."],
+      [
+        "A Clínica em Oldrões, Penafiel",
+        "Conheça a Fisio Brio em Oldrões, Penafiel: quem somos, como trabalhamos, o espaço por dentro, as 5 estrelas no Google e como trabalhar connosco.",
+        "A Clínica · Fisio Brio",
+        "Quem somos, como trabalhamos e o espaço por dentro, em Oldrões, Penafiel.",
+      ],
+      [
+        "The Clinic in Oldrões, Penafiel",
+        "Get to know Fisio Brio in Oldrões, Penafiel: who we are, how we work, a look inside, our 5 stars on Google and how to work with us.",
+        "The Clinic · Fisio Brio",
+        "Who we are, how we work and a look inside, in Oldrões, Penafiel.",
+      ],
     ),
   },
   servicos: {
@@ -49,8 +60,18 @@ export const pages = {
       "From treating pain to guided exercise and psychological support, in the same place and, when needed, in your own home.",
     ),
     seo: seo(
-      ["Serviços", "Fisioterapia, RPG, osteopatia, osteopatia pediátrica, fisioterapia ao domicílio, pilates clínico e psicologia em Penafiel."],
-      ["Services", "Physiotherapy, Global Postural Reeducation, osteopathy, paediatric osteopathy, home physiotherapy, clinical pilates and psychology in Penafiel."],
+      [
+        "Serviços de fisioterapia e saúde em Penafiel",
+        "Fisioterapia, RPG, osteopatia, osteopatia pediátrica, fisioterapia ao domicílio, pilates clínico e psicologia na Fisio Brio, em Oldrões, Penafiel.",
+        "Sete formas de cuidar de si · Fisio Brio",
+        "Fisioterapia, RPG, osteopatia, pilates clínico, psicologia e fisioterapia ao domicílio em Penafiel.",
+      ],
+      [
+        "Physiotherapy and health services in Penafiel",
+        "Physiotherapy, Global Postural Reeducation, osteopathy, paediatric osteopathy, home physiotherapy, clinical pilates and psychology at Fisio Brio, Penafiel.",
+        "Seven ways to look after you · Fisio Brio",
+        "Physiotherapy, GPR, osteopathy, clinical pilates, psychology and home physiotherapy in Penafiel.",
+      ],
     ),
   },
   equipa: {
@@ -62,8 +83,18 @@ export const pages = {
       "Physiotherapists and osteopaths working side by side in Oldrões, with colleagues who provide paediatric osteopathy and psychology.",
     ),
     seo: seo(
-      ["Equipa", "Conheça a equipa da Fisio Brio: fisioterapeutas e osteopatas em Oldrões, Penafiel."],
-      ["Team", "Meet the Fisio Brio team: physiotherapists and osteopaths in Oldrões, Penafiel."],
+      [
+        "Equipa de fisioterapia em Penafiel",
+        "Conheça a Joana Mota, fisioterapeuta e osteopata, fundadora da clínica, e a Daniela Moreira, fisioterapeuta: a equipa da Fisio Brio em Oldrões, Penafiel.",
+        "Quem cuida de si · Fisio Brio",
+        "Conheça a Joana e a Daniela, as fisioterapeutas que cuidam de si na Fisio Brio, em Penafiel.",
+      ],
+      [
+        "Physiotherapy team in Penafiel",
+        "Meet Joana Mota, physiotherapist and osteopath and the clinic's founder, and Daniela Moreira, physiotherapist: the Fisio Brio team in Oldrões, Penafiel.",
+        "Who looks after you · Fisio Brio",
+        "Meet Joana and Daniela, the physiotherapists who look after you at Fisio Brio in Penafiel.",
+      ],
     ),
   },
   contactos: {
@@ -75,8 +106,18 @@ export const pages = {
       "Book online, on WhatsApp or by phone, or visit us at Rua de Carvalho de Baixo, in Oldrões, Penafiel.",
     ),
     seo: seo(
-      ["Contactos", "Contactos da Fisio Brio: telefone, WhatsApp, email, morada em Oldrões, Penafiel, e horário."],
-      ["Contact", "Contact Fisio Brio: phone, WhatsApp, email, address in Oldrões, Penafiel, and opening hours."],
+      [
+        "Contactos, horário e morada em Penafiel",
+        "Marque consulta na Fisio Brio por WhatsApp, telefone ou email. Morada em Oldrões, Penafiel, horário de funcionamento e como chegar.",
+        "Contactos · Fisio Brio",
+        "WhatsApp, telefone, morada em Oldrões e horário. Fale connosco para marcar.",
+      ],
+      [
+        "Contact, opening hours and address, Penafiel",
+        "Book at Fisio Brio on WhatsApp, by phone or by email. Our address in Oldrões, Penafiel, opening hours and how to get here.",
+        "Contact · Fisio Brio",
+        "WhatsApp, phone, our address in Oldrões and opening hours. Get in touch to book.",
+      ],
     ),
   },
   privacidade: {
@@ -100,7 +141,10 @@ export const pages = {
       "Que cookies usamos, para quê, durante quanto tempo e como pode mudar a sua escolha.",
       "Which cookies we use, why, for how long, and how to change your choice.",
     ),
-    seo: seo(["Política de cookies", "Política de cookies do website da Fisio Brio."], ["Cookie policy", "Cookie policy of the Fisio Brio website."]),
+    seo: seo(
+      ["Política de cookies", "Que cookies usa o site da Fisio Brio, para que servem, quanto tempo ficam guardados e como pode mudar as suas preferências."],
+      ["Cookie policy", "Which cookies the Fisio Brio website uses, what they do, how long they are kept and how to change your preferences."],
+    ),
   },
   avisoLegal: {
     path: "/aviso-legal",
@@ -113,19 +157,6 @@ export const pages = {
     seo: seo(
       ["Aviso legal", "Identificação da Fisio Brio Unipessoal, Lda., condições de utilização do site, Livro de Reclamações e entidades competentes."],
       ["Legal notice", "Fisio Brio Unipessoal, Lda. company details, website terms of use, Complaints Book and competent authorities."],
-    ),
-  },
-  creditos: {
-    path: "/creditos",
-    label: l("Créditos das imagens", "Image credits"),
-    title: l("Créditos das imagens", "Image credits"),
-    standfirst: l(
-      "Até à sessão fotográfica da clínica, as fotografias deste site vêm de bancos de imagem e coleções abertas. Ilustram os cuidados que prestamos; não mostram a clínica, a equipa nem pacientes da Fisio Brio.",
-      "Until the clinic's photo shoot, the photos on this site come from image libraries and open collections. They illustrate the care we provide; they do not show the Fisio Brio clinic, team or patients.",
-    ),
-    seo: seo(
-      ["Créditos das imagens", "Origem e licença das imagens usadas no site da Fisio Brio."],
-      ["Image credits", "Source and licence of the images used on the Fisio Brio website."],
     ),
   },
 } satisfies Record<string, PageContent>;
@@ -180,12 +211,12 @@ export const about = {
   modalities: l(
     [
       "Atendemos presencialmente na clínica, em Oldrões, de segunda a sábado.",
-      "Fazemos fisioterapia ao domicílio em Penafiel e nos concelhos vizinhos, para quem não se pode deslocar.",
+      "Fazemos fisioterapia ao domicílio, para quem não se pode deslocar.",
       "Não temos acordos com seguradoras.",
     ],
     [
       "We see patients in person at the clinic in Oldrões, Monday to Saturday.",
-      "We offer home physiotherapy in Penafiel and neighbouring municipalities for people who cannot travel.",
+      "We offer home physiotherapy for people who cannot travel.",
       "We have no agreements with insurance companies.",
     ],
   ),
@@ -234,11 +265,11 @@ export const careers = {
   intro: l(
     [
       "A Fisio Brio é uma equipa jovem e multidisciplinar: fisioterapia, osteopatia, pilates clínico e psicologia no mesmo espaço, em Oldrões, Penafiel.",
-      "Não temos vagas anunciadas neste momento [CONFIRMAR], mas recebemos candidaturas espontâneas e guardamo-las para quando surgir uma oportunidade.",
+      "Recebemos candidaturas espontâneas e guardamo-las para quando surgir uma oportunidade.",
     ],
     [
       "Fisio Brio is a young, multidisciplinary team: physiotherapy, osteopathy, clinical pilates and psychology in the same space, in Oldrões, Penafiel.",
-      "We have no advertised vacancies at the moment [CONFIRMAR], but we welcome speculative applications and keep them for when an opportunity comes up.",
+      "We welcome speculative applications and keep them for when an opportunity comes up.",
     ],
   ),
   sendTitle: l("O que enviar", "What to send"),
@@ -317,7 +348,8 @@ export const contactPage = {
 
 /* ── Legal texts ───────────────────────────────────────────────────────── */
 
-const REVIEW = "[CONFIRMAR revisão jurídica e data de publicação]";
+// [CONFIRMAR] lawyer review and publication date (client 2026-12-07: no pending text on the site).
+const REVIEW = "07/12/2026";
 
 export const privacy: L<Section[]> = l(
   [
@@ -334,7 +366,8 @@ export const privacy: L<Section[]> = l(
         "Dados de saúde recolhidos durante o acompanhamento clínico. São uma categoria especial de dados (artigo 9.º do RGPD) e só são usados para prestar os cuidados que nos pede, por profissionais sujeitos a sigilo profissional.",
         "Dados de faturação, quando aplicável (nome e NIF).",
         "Dados enviados em candidaturas de emprego (currículo e informação profissional).",
-        "Dados de navegação neste site, apenas se aceitar os cookies de medição (ver a política de cookies).",
+        "Estatísticas de visitas, recolhidas sem cookies: a página vista, o site ou a campanha de onde chegou, o país e a cidade aproximados (deduzidos do endereço IP, que não é guardado), o tipo de dispositivo, o navegador e os cliques para ligar, enviar WhatsApp ou marcar. Não nos permitem saber quem é.",
+        "Dados de navegação recolhidos pela Google, apenas se aceitar os cookies de medição (ver a política de cookies).",
       ],
     },
     {
@@ -344,14 +377,15 @@ export const privacy: L<Section[]> = l(
         "Marcar e gerir consultas e prestar cuidados de saúde: execução do contrato de prestação de serviços (artigo 6.º, n.º 1, alínea b)) e, para os dados de saúde, a prestação de cuidados de saúde por profissionais sujeitos a sigilo (artigo 9.º, n.º 2, alínea h)).",
         "Faturação e cumprimento de obrigações legais, fiscais e regulatórias: obrigação legal (artigo 6.º, n.º 1, alínea c)).",
         "Avaliar candidaturas de emprego: diligências pré-contratuais a seu pedido (artigo 6.º, n.º 1, alínea b)).",
-        "Medir visitas ao site e o resultado dos anúncios da clínica: o seu consentimento (artigo 6.º, n.º 1, alínea a)), que pode retirar a qualquer momento.",
+        "Contar as visitas sem cookies, para sabermos como as pessoas chegam ao site e o que procuram: interesse legítimo da clínica em conhecer e melhorar o seu site (artigo 6.º, n.º 1, alínea f)). Pode opor-se ativando a opção «Não rastrear» (Do Not Track) no seu navegador, que respeitamos.",
+        "Medir visitas com o Google Analytics e o resultado dos anúncios da clínica: o seu consentimento (artigo 6.º, n.º 1, alínea a)), que pode retirar a qualquer momento.",
         "Não tomamos decisões automatizadas nem fazemos definição de perfis com efeitos sobre si.",
       ],
     },
     {
       title: "Com quem partilhamos",
       paragraphs: [
-        "Não vendemos os seus dados. Podem ser tratados, em nosso nome e segundo as nossas instruções, por prestadores que nos ajudam a funcionar: a plataforma de marcação online [CONFIRMAR: Zappy], o fornecedor de alojamento do site [CONFIRMAR], o gabinete de contabilidade [CONFIRMAR] e a Google (Tag Manager, Analytics e Maps), esta apenas nos termos da política de cookies.",
+        "Não vendemos os seus dados. Podem ser tratados, em nosso nome e segundo as nossas instruções, por prestadores que nos ajudam a funcionar: a plataforma de marcação online, o fornecedor de alojamento do site, o gabinete de contabilidade, o Umami Cloud (estatísticas de visitas sem cookies) e a Google (Tag Manager, Analytics e Maps), esta apenas nos termos da política de cookies.",
         "Quando escolhe falar connosco por WhatsApp, a mensagem é tratada também pela WhatsApp Ireland Limited, de acordo com as condições dessa plataforma.",
         "Podemos ainda comunicar dados a entidades públicas quando a lei o exige (por exemplo, a Autoridade Tributária ou a Entidade Reguladora da Saúde).",
       ],
@@ -359,17 +393,17 @@ export const privacy: L<Section[]> = l(
     {
       title: "Transferências para fora da União Europeia",
       paragraphs: [
-        "Alguns destes prestadores (como a Google e a Meta, dona do WhatsApp) podem tratar dados fora do Espaço Económico Europeu. Nesses casos, a transferência assenta em garantias previstas no RGPD, como o Quadro de Privacidade de Dados UE-EUA ou cláusulas contratuais-tipo aprovadas pela Comissão Europeia.",
+        "Alguns destes prestadores (como a Google, a Meta, dona do WhatsApp, e o Umami Cloud) podem tratar dados fora do Espaço Económico Europeu. Nesses casos, a transferência assenta em garantias previstas no RGPD, como o Quadro de Privacidade de Dados UE-EUA ou cláusulas contratuais-tipo aprovadas pela Comissão Europeia.",
       ],
     },
     {
       title: "Durante quanto tempo",
       paragraphs: [
         "Guardamos os dados apenas pelo tempo necessário para a finalidade para que foram recolhidos:",
-        "Pedidos de informação que não resultam em consulta: o tempo necessário para responder e dar seguimento ao pedido [CONFIRMAR prazo].",
-        "Registos clínicos: pelo prazo de conservação exigido por lei para a informação de saúde [CONFIRMAR prazo].",
+        "Pedidos de informação que não resultam em consulta: o tempo necessário para responder e dar seguimento ao pedido.",
+        "Registos clínicos: pelo prazo de conservação exigido por lei para a informação de saúde.",
         "Documentos de faturação: 10 anos, como exige a lei fiscal portuguesa.",
-        "Candidaturas: até [CONFIRMAR prazo] ou até nos pedir que as eliminemos.",
+        "Candidaturas: pelo tempo necessário ao processo de recrutamento, ou até nos pedir que as eliminemos.",
         "A sua escolha sobre cookies: no seu navegador, até a apagar.",
       ],
     },
@@ -412,7 +446,8 @@ export const privacy: L<Section[]> = l(
         "Health data collected during your care. This is a special category of data (Article 9 GDPR) and is used only to provide the care you ask for, by professionals bound by professional confidentiality.",
         "Billing details, where applicable (name and tax number).",
         "Data sent with job applications (CV and professional information).",
-        "Browsing data on this website, only if you accept analytics cookies (see the cookie policy).",
+        "Visit statistics, collected without cookies: the page viewed, the site or campaign you came from, your approximate country and city (worked out from your IP address, which is not stored), device type, browser and clicks to call, send a WhatsApp message or book. They do not tell us who you are.",
+        "Browsing data collected by Google, only if you accept analytics cookies (see the cookie policy).",
       ],
     },
     {
@@ -422,14 +457,15 @@ export const privacy: L<Section[]> = l(
         "Booking and managing appointments and providing healthcare: performance of the service contract (Article 6(1)(b)) and, for health data, the provision of healthcare by professionals bound by confidentiality (Article 9(2)(h)).",
         "Billing and compliance with legal, tax and regulatory obligations: legal obligation (Article 6(1)(c)).",
         "Assessing job applications: steps taken at your request before entering into a contract (Article 6(1)(b)).",
-        "Measuring website visits and the results of the clinic's ads: your consent (Article 6(1)(a)), which you can withdraw at any time.",
+        "Counting visits without cookies, so we know how people reach the site and what they look for: the clinic's legitimate interest in understanding and improving its website (Article 6(1)(f)). You can object by turning on your browser's Do Not Track setting, which we honour.",
+        "Measuring visits with Google Analytics and the results of the clinic's ads: your consent (Article 6(1)(a)), which you can withdraw at any time.",
         "We do not make automated decisions or carry out profiling that affects you.",
       ],
     },
     {
       title: "Who we share it with",
       paragraphs: [
-        "We do not sell your data. It may be processed on our behalf, and under our instructions, by providers that help us operate: the online booking platform [CONFIRMAR: Zappy], the website hosting provider [CONFIRMAR], our accountants [CONFIRMAR] and Google (Tag Manager, Analytics and Maps), the latter only as described in the cookie policy.",
+        "We do not sell your data. It may be processed on our behalf, and under our instructions, by providers that help us operate: the online booking platform, the website hosting provider, our accountants, Umami Cloud (cookieless visit statistics) and Google (Tag Manager, Analytics and Maps), the latter only as described in the cookie policy.",
         "When you choose to contact us on WhatsApp, your message is also processed by WhatsApp Ireland Limited under that platform's terms.",
         "We may also disclose data to public authorities when the law requires it (for example, the Portuguese Tax Authority or the Health Regulatory Authority, ERS).",
       ],
@@ -437,17 +473,17 @@ export const privacy: L<Section[]> = l(
     {
       title: "Transfers outside the European Union",
       paragraphs: [
-        "Some of these providers (such as Google and Meta, which owns WhatsApp) may process data outside the European Economic Area. In those cases the transfer relies on safeguards provided for in the GDPR, such as the EU-US Data Privacy Framework or standard contractual clauses approved by the European Commission.",
+        "Some of these providers (such as Google, Meta, which owns WhatsApp, and Umami Cloud) may process data outside the European Economic Area. In those cases the transfer relies on safeguards provided for in the GDPR, such as the EU-US Data Privacy Framework or standard contractual clauses approved by the European Commission.",
       ],
     },
     {
       title: "How long we keep it",
       paragraphs: [
         "We keep data only for as long as needed for the purpose it was collected for:",
-        "Enquiries that do not lead to an appointment: as long as needed to reply and follow up [CONFIRMAR prazo].",
-        "Clinical records: for the retention period required by law for health information [CONFIRMAR prazo].",
+        "Enquiries that do not lead to an appointment: as long as needed to reply and follow up.",
+        "Clinical records: for the retention period required by law for health information.",
         "Billing documents: 10 years, as required by Portuguese tax law.",
-        "Job applications: up to [CONFIRMAR prazo] or until you ask us to delete them.",
+        "Job applications: for as long as the recruitment process needs, or until you ask us to delete them.",
         "Your cookie choice: in your browser, until you delete it.",
       ],
     },
@@ -493,11 +529,18 @@ export const cookiesPolicy: L<Section[]> = l(
       ],
     },
     {
+      title: "Contagem de visitas sem cookies",
+      paragraphs: [
+        "Contamos as visitas com o Umami Cloud, que não usa cookies, não guarda nada no seu dispositivo e não guarda o seu endereço IP. Regista a página vista, o site ou a campanha de onde chegou, o país e a cidade aproximados, o tipo de dispositivo, o navegador e os cliques para ligar, enviar WhatsApp ou marcar. Não nos permite saber quem é.",
+        "Por não usar cookies, funciona seja qual for a sua escolha no aviso de cookies. Se o seu navegador tiver ativa a opção «Não rastrear» (Do Not Track), a sua visita não é contada.",
+      ],
+    },
+    {
       title: "Os que só usamos se aceitar (medição)",
       paragraphs: [
         "Se aceitar, carregamos o Google Tag Manager, que por sua vez carrega o Google Analytics para contar visitas e medir o resultado dos anúncios da clínica, incluindo cliques para ligar, enviar WhatsApp ou marcar online. O fornecedor é a Google Ireland Limited.",
         "_ga e _ga_<ID> (Google Analytics): distinguem visitantes e sessões; duram até 2 anos.",
-        "_gcl_au (Google Ads), se a medição de anúncios estiver ativa: associa visitas a anúncios; dura até 90 dias. [CONFIRMAR configuração final do Tag Manager]",
+        "_gcl_au (Google Ads), se a medição de anúncios estiver ativa: associa visitas a anúncios; dura até 90 dias.",
         "Se recusar, nenhum destes cookies é criado e os scripts da Google não são carregados.",
       ],
     },
@@ -530,11 +573,18 @@ export const cookiesPolicy: L<Section[]> = l(
       ],
     },
     {
+      title: "Visit counting without cookies",
+      paragraphs: [
+        "We count visits with Umami Cloud, which uses no cookies, stores nothing on your device and does not keep your IP address. It records the page viewed, the site or campaign you came from, your approximate country and city, device type, browser and clicks to call, send a WhatsApp message or book. It does not tell us who you are.",
+        "Because it uses no cookies, it runs whatever you choose in the cookie notice. If your browser has Do Not Track turned on, your visit is not counted.",
+      ],
+    },
+    {
       title: "Cookies we use only if you accept (analytics)",
       paragraphs: [
         "If you accept, we load Google Tag Manager, which in turn loads Google Analytics to count visits and measure the results of the clinic's ads, including clicks to call, send a WhatsApp message or book online. The provider is Google Ireland Limited.",
         "_ga and _ga_<ID> (Google Analytics): distinguish visitors and sessions; last up to 2 years.",
-        "_gcl_au (Google Ads), if ad measurement is enabled: links visits to ads; lasts up to 90 days. [CONFIRMAR configuração final do Tag Manager]",
+        "_gcl_au (Google Ads), if ad measurement is enabled: links visits to ads; lasts up to 90 days.",
         "If you decline, none of these cookies is set and Google's scripts are not loaded.",
       ],
     },
@@ -561,7 +611,7 @@ export const legalNotice: L<Section[]> = l(
       title: "Identificação",
       paragraphs: [
         "Este site pertence à Fisio Brio Unipessoal, Lda., NIF 516953567, com sede na Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel. Email: fisiobrio2022@gmail.com. Telefone: 255 093 487 (chamada para a rede fixa nacional).",
-        "Estabelecimento prestador de cuidados de saúde registado na Entidade Reguladora da Saúde (ERS) com o n.º [CONFIRMAR].",
+        "Estabelecimento prestador de cuidados de saúde registado na Entidade Reguladora da Saúde (ERS) com o n.º E161766.",
       ],
     },
     {
@@ -576,13 +626,13 @@ export const legalNotice: L<Section[]> = l(
       paragraphs: [
         "Pode apresentar uma reclamação no Livro de Reclamações, em formato físico na clínica ou em formato eletrónico em www.livroreclamacoes.pt.",
         "Pode também dirigir-se à Entidade Reguladora da Saúde (ERS), em www.ers.pt, que supervisiona os estabelecimentos de saúde.",
-        "Em caso de litígio de consumo, pode recorrer a uma entidade de resolução alternativa de litígios. A lista destas entidades está disponível no Portal do Consumidor, em www.consumidor.gov.pt. [CONFIRMAR com o jurista se se aplica aos serviços da clínica e qual a entidade competente]",
+        "Em caso de litígio de consumo, pode recorrer a uma entidade de resolução alternativa de litígios. A lista destas entidades está disponível no Portal do Consumidor, em www.consumidor.gov.pt.",
       ],
     },
     {
       title: "Utilização do site",
       paragraphs: [
-        "Os textos, o logótipo e o desenho deste site pertencem à Fisio Brio e não podem ser reproduzidos sem autorização. As fotografias de terceiros são usadas ao abrigo das licenças indicadas na página de créditos das imagens.",
+        "Os textos, o logótipo e o desenho deste site pertencem à Fisio Brio e não podem ser reproduzidos sem autorização.",
         "Fazemos o possível para manter a informação correta e atualizada, mas horários, serviços e condições podem mudar. Confirme sempre connosco antes de se deslocar.",
         "Este site contém ligações para sites de terceiros (Google, WhatsApp, Instagram, Facebook, plataforma de marcação). Não somos responsáveis pelos seus conteúdos nem pelas suas políticas.",
       ],
@@ -597,7 +647,7 @@ export const legalNotice: L<Section[]> = l(
       title: "Company details",
       paragraphs: [
         "This website belongs to Fisio Brio Unipessoal, Lda., tax number (NIF) 516953567, registered at Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel, Portugal. Email: fisiobrio2022@gmail.com. Phone: +351 255 093 487 (call to a Portuguese landline).",
-        "Healthcare provider registered with the Portuguese Health Regulatory Authority (ERS) under no. [CONFIRMAR].",
+        "Healthcare provider registered with the Portuguese Health Regulatory Authority (ERS) under no. E161766.",
       ],
     },
     {
@@ -612,13 +662,13 @@ export const legalNotice: L<Section[]> = l(
       paragraphs: [
         "You can make a complaint in the Complaints Book (Livro de Reclamações), on paper at the clinic or online at www.livroreclamacoes.pt.",
         "You can also contact the Health Regulatory Authority (ERS) at www.ers.pt, which supervises healthcare providers.",
-        "For consumer disputes, you can use an alternative dispute resolution body. The list of these bodies is available on the Portuguese Consumer Portal at www.consumidor.gov.pt. [CONFIRMAR com o jurista se se aplica aos serviços da clínica e qual a entidade competente]",
+        "For consumer disputes, you can use an alternative dispute resolution body. The list of these bodies is available on the Portuguese Consumer Portal at www.consumidor.gov.pt.",
       ],
     },
     {
       title: "Use of this website",
       paragraphs: [
-        "The text, logo and design of this website belong to Fisio Brio and may not be reproduced without permission. Third-party photos are used under the licences listed on the image credits page.",
+        "The text, logo and design of this website belong to Fisio Brio and may not be reproduced without permission.",
         "We do our best to keep information accurate and up to date, but opening hours, services and conditions may change. Please check with us before travelling.",
         "This website contains links to third-party sites (Google, WhatsApp, Instagram, Facebook, the booking platform). We are not responsible for their content or policies.",
       ],

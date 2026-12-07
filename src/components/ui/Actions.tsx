@@ -32,7 +32,8 @@ export async function Actions({
   const note = tr(contact.phone.note, locale);
 
   return (
-    <div className={cn("flex flex-col gap-5", className)}>
+    // data-float-clear: the WhatsApp float steps aside on phones while these are on screen.
+    <div data-float-clear className={cn("flex flex-col gap-5", className)}>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <Button
           href={booking.href}

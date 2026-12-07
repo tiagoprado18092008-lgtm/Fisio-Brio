@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Every photo is served at quality 90 (client 2026-12-07: photos at maximum
+    // quality). 90 is the only allowed value, so next/image's default of 75 is
+    // coerced to it — no `quality` prop needed on each <Image>. Above 90 files
+    // grow fast with no visible gain.
+    qualities: [90],
     // Instagram posts and Google reviewers' photos (Phase 5 integrations).
     remotePatterns: [
       { protocol: "https", hostname: "**.cdninstagram.com" },

@@ -9,6 +9,7 @@ import type { Locale } from "@/content/types";
 import { tr } from "@/lib/i18n";
 import { rv } from "@/lib/reveal";
 import { cn } from "@/lib/cn";
+import { longestWord } from "@/lib/text";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 
@@ -62,7 +63,14 @@ export async function ServicesBento({ locale }: { locale: Locale }) {
                   {/* Caption on a light glass panel, as in the first-visit cards. */}
                   <span className="relative flex items-end justify-between gap-3 glass-light rounded-panel p-4 shadow-glass sm:p-5">
                     <span>
-                      <span className={cn("block font-display leading-tight font-semibold", big ? "text-head" : "text-title")}>
+                      {/* A one-word name too long for the phone card (EN "Physiotherapy")
+                          steps down a size below sm, or it pushes the grid past the screen. */}
+                      <span
+                        className={cn(
+                          "block font-display leading-tight font-semibold",
+                          !big ? "text-title" : longestWord(tr(s.title, locale)) > 12 ? "text-title sm:text-head" : "text-head",
+                        )}
+                      >
                         {big ? tr(s.title, locale) : tr(s.title, locale).split(" — ")[0]}
                       </span>
                       {big ? (

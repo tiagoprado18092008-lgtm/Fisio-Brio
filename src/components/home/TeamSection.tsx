@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { home } from "@/content/home";
@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 /** The team: introduction beside large portraits of each member, staggered. */
 export async function TeamSection({ locale, tone = "paper" }: { locale: Locale; tone?: "paper" | "shell" }) {
   const t = await getTranslations({ locale, namespace: "cta" });
+  const tp = await getTranslations({ locale, namespace: "page" });
   const title = tr(home.team.title, locale);
 
   return (
@@ -53,6 +54,12 @@ export async function TeamSection({ locale, tone = "paper" }: { locale: Locale; 
                   <span>
                     <span className="block font-display text-title leading-tight font-semibold group-hover:text-cyan-deep">{m.name}</span>
                     <span className="mt-1 block text-soft">{tr(m.role, locale)}</span>
+                    {m.cedula && (
+                      <span className="mt-2 flex items-center gap-1.5 text-small text-cyan-deep">
+                        <BadgeCheck className="size-4 shrink-0" aria-hidden />
+                        {tp("cedula")} {m.cedula}
+                      </span>
+                    )}
                   </span>
                   <ArrowUpRight className="mt-1 size-5 shrink-0 text-cyan-deep transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                 </span>

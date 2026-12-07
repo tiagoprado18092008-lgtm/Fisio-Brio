@@ -1,6 +1,8 @@
 {
   "meta": {
-    "siteDescription": "Clínica de fisioterapia, osteopatia, pilates clínico e psicologia em Oldrões, Penafiel. Na clínica ou ao domicílio. Marque online, por WhatsApp ou telefone.",
+    "siteDescription": "Clínica de fisioterapia, RPG, osteopatia, pilates clínico e psicologia em Oldrões, Penafiel. Na clínica ou ao domicílio. Marque por WhatsApp ou telefone.",
+    "shareTitle": "Fisio Brio · Fisioterapia em Penafiel",
+    "shareDescription": "Fisioterapia, osteopatia, pilates clínico e psicologia em Oldrões. Na clínica ou em sua casa.",
     "siteTitle": "Fisio Brio — Fisioterapia, Osteopatia e Pilates em Penafiel"
   },
   "a11y": {
@@ -62,7 +64,7 @@
     "insurance": "Seguradoras"
   },
   "footer": {
-    "tagline": "Fisioterapia, osteopatia, pilates clínico e psicologia em Oldrões, Penafiel.",
+    "tagline": "Clínica de fisioterapia em Penafiel.",
     "services": "Serviços",
     "follow": "Siga-nos",
     "nif": "NIF",
@@ -70,17 +72,19 @@
     "complaints": "Livro de Reclamações",
     "privacy": "Privacidade",
     "cookies": "Cookies",
-    "credit": "Website por",
-    "imageCredits": "Créditos das imagens",
+    "credit": "Desenvolvido por",
     "cookieSettings": "Preferências de cookies",
     "legal": "Aviso legal",
     "clinic": "A Clínica",
     "statementLight": "Cuidamos de si",
     "statementStrong": "com brio.",
-    "pages": "Páginas"
+    "pages": "Páginas",
+    "contacts": "Contactos",
+    "rights": "Todos os direitos reservados.",
+    "hours": "Horário"
   },
   "cookies": {
-    "text": "Usamos cookies para medir visitas e melhorar os anúncios da clínica. Só os ativamos se aceitar.",
+    "text": "Contamos as visitas sem cookies e sem saber quem é. Os cookies da Google, que medem os anúncios da clínica, só os ativamos se aceitar.",
     "accept": "Aceitar",
     "reject": "Recusar",
     "more": "Saber mais"
@@ -94,7 +98,7 @@
     "services": "Serviços",
     "notFound": "Esta página não existe ou mudou de sítio.",
     "whoTreats": "Quem acompanha",
-    "toConfirm": "A confirmar com a clínica",
+    "whoOnBooking": "Na marcação, indicamos o profissional que o vai acompanhar.",
     "indications": "Para quem é indicado",
     "benefits": "O que pode esperar",
     "how": "Como funciona",
@@ -103,9 +107,6 @@
     "servicesOf": "Serviços",
     "team": "Equipa",
     "openNow": "Agora",
-    "licence": "Licença",
-    "recoloured": "imagem recolorida para as cores da marca",
-    "source": "Fonte",
     "cedula": "Cédula profissional",
     "areas": "Áreas de {service}",
     "learnMore": "Saber mais",
