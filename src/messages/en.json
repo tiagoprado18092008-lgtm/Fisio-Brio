@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "siteDescription": "Physiotherapy, osteopathy, clinical pilates and psychology clinic in Oldrões, Penafiel. At the clinic or at home. Book online, on WhatsApp or by phone.",
+    "siteTitle": "Fisio Brio — Physiotherapy, Osteopathy and Pilates in Penafiel"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "home": "Fisio Brio — home",
+    "openMenu": "Menu",
+    "closeMenu": "Close",
+    "mainNav": "Main navigation",
+    "language": "Language",
+    "newTab": "(opens in a new tab)",
+    "breadcrumb": "Breadcrumb",
+    "whatsappFloat": "Chat with us on WhatsApp",
+    "loading": "Loading the page"
+  },
+  "cta": {
+    "open": "Open",
+    "book": "Book appointment",
+    "bookOnline": "Book online",
+    "whatsapp": "WhatsApp",
+    "whatsappLong": "Send a WhatsApp",
+    "call": "Call",
+    "learnMore": "Learn more",
+    "allServices": "See all services",
+    "meetTeam": "Meet the team",
+    "seeEquipment": "See our equipment",
+    "directions": "Get directions",
+    "seeService": "See {service}",
+    "openGoogle": "Open Google reviews",
+    "followInstagram": "Follow on Instagram",
+    "seeOnGoogle": "View on Google",
+    "sendCv": "Send application",
+    "otherServices": "Other services"
+  },
+  "hours": {
+    "title": "Opening hours",
+    "openNow": "Open now",
+    "closesAt": "closes at {time}",
+    "closed": "Closed now",
+    "opensAt": "opens {day} at {time}",
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "days": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "address": "Address",
+    "mapTitle": "Map showing Fisio Brio in Oldrões, Penafiel",
+    "insurance": "Insurance"
+  },
+  "footer": {
+    "tagline": "Physiotherapy, osteopathy, clinical pilates and psychology in Oldrões, Penafiel.",
+    "services": "Services",
+    "follow": "Follow us",
+    "nif": "VAT",
+    "ers": "ERS registration",
+    "complaints": "Complaints Book",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "credit": "Website by",
+    "imageCredits": "Image credits",
+    "cookieSettings": "Cookie settings",
+    "legal": "Legal notice",
+    "clinic": "The Clinic",
+    "statementLight": "We care for you,",
+    "statementStrong": "with brio.",
+    "pages": "Pages"
+  },
+  "cookies": {
+    "text": "We use cookies to measure visits and improve the clinic's ads. We only turn them on if you accept.",
+    "accept": "Accept",
+    "reject": "Decline",
+    "more": "Learn more"
+  },
+  "team": {
+    "photoSoon": "Photo coming soon"
+  },
+  "page": {
+    "home": "Home",
+    "comingSoon": "This page is being built. In the meantime, get in touch:",
+    "services": "Services",
+    "notFound": "This page doesn't exist or has moved.",
+    "whoTreats": "Who treats you",
+    "toConfirm": "To be confirmed by the clinic",
+    "indications": "Who it is for",
+    "benefits": "What to expect",
+    "how": "How it works",
+    "what": "What it is",
+    "faqService": "Questions about {service}",
+    "servicesOf": "Services",
+    "team": "Team",
+    "openNow": "Now",
+    "licence": "Licence",
+    "recoloured": "recoloured to the brand colours",
+    "source": "Source",
+    "cedula": "Professional licence",
+    "areas": "{service}: areas",
+    "learnMore": "Learn more",
+    "atClinic": "at Fisio Brio",
+    "forLight": "Is it",
+    "forStrong": "right for you?",
+    "howLight": "How it",
+    "howStrong": "works"
+  },
+  "lang": {
+    "pt": "Português",
+    "en": "English"
+  },
+  "map": {
+    "load": "Show map",
+    "note": "The map is provided by Google Maps, which may set cookies when it loads."
+  },
+  "reviews": {
+    "source": "Google",
+    "allTitle": "Reviews on Google"
+  }
+}

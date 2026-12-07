@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "siteDescription": "Clínica de fisioterapia, osteopatia, pilates clínico e psicologia em Oldrões, Penafiel. Na clínica ou ao domicílio. Marque online, por WhatsApp ou telefone.",
+    "siteTitle": "Fisio Brio — Fisioterapia, Osteopatia e Pilates em Penafiel"
+  },
+  "a11y": {
+    "skip": "Saltar para o conteúdo",
+    "home": "Fisio Brio — página inicial",
+    "openMenu": "Menu",
+    "closeMenu": "Fechar",
+    "mainNav": "Navegação principal",
+    "language": "Idioma",
+    "newTab": "(abre num novo separador)",
+    "breadcrumb": "Caminho",
+    "whatsappFloat": "Falar connosco no WhatsApp",
+    "loading": "A carregar a página"
+  },
+  "cta": {
+    "open": "Abrir",
+    "book": "Marcar consulta",
+    "bookOnline": "Marcar online",
+    "whatsapp": "WhatsApp",
+    "whatsappLong": "Enviar WhatsApp",
+    "call": "Ligar",
+    "learnMore": "Saber mais",
+    "allServices": "Ver todos os serviços",
+    "meetTeam": "Conhecer a equipa",
+    "seeEquipment": "Conhecer os equipamentos",
+    "directions": "Como chegar",
+    "seeService": "Ver {service}",
+    "openGoogle": "Abrir avaliações no Google",
+    "followInstagram": "Seguir no Instagram",
+    "seeOnGoogle": "Ver no Google",
+    "sendCv": "Enviar candidatura",
+    "otherServices": "Outros serviços"
+  },
+  "hours": {
+    "title": "Horário",
+    "openNow": "Aberto agora",
+    "closesAt": "fecha às {time}",
+    "closed": "Fechado agora",
+    "opensAt": "abre {day} às {time}",
+    "today": "hoje",
+    "tomorrow": "amanhã",
+    "days": [
+      "domingo",
+      "segunda",
+      "terça",
+      "quarta",
+      "quinta",
+      "sexta",
+      "sábado"
+    ]
+  },
+  "contact": {
+    "title": "Contactos",
+    "phone": "Telefone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "address": "Morada",
+    "mapTitle": "Mapa com a localização da Fisio Brio em Oldrões, Penafiel",
+    "insurance": "Seguradoras"
+  },
+  "footer": {
+    "tagline": "Fisioterapia, osteopatia, pilates clínico e psicologia em Oldrões, Penafiel.",
+    "services": "Serviços",
+    "follow": "Siga-nos",
+    "nif": "NIF",
+    "ers": "Registo ERS",
+    "complaints": "Livro de Reclamações",
+    "privacy": "Privacidade",
+    "cookies": "Cookies",
+    "credit": "Website por",
+    "imageCredits": "Créditos das imagens",
+    "cookieSettings": "Preferências de cookies",
+    "legal": "Aviso legal",
+    "clinic": "A Clínica",
+    "statementLight": "Cuidamos de si",
+    "statementStrong": "com brio.",
+    "pages": "Páginas"
+  },
+  "cookies": {
+    "text": "Usamos cookies para medir visitas e melhorar os anúncios da clínica. Só os ativamos se aceitar.",
+    "accept": "Aceitar",
+    "reject": "Recusar",
+    "more": "Saber mais"
+  },
+  "team": {
+    "photoSoon": "Fotografia em breve"
+  },
+  "page": {
+    "home": "Início",
+    "comingSoon": "Esta página está em construção. Entretanto, fale connosco:",
+    "services": "Serviços",
+    "notFound": "Esta página não existe ou mudou de sítio.",
+    "whoTreats": "Quem acompanha",
+    "toConfirm": "A confirmar com a clínica",
+    "indications": "Para quem é indicado",
+    "benefits": "O que pode esperar",
+    "how": "Como funciona",
+    "what": "O que é",
+    "faqService": "Perguntas sobre {service}",
+    "servicesOf": "Serviços",
+    "team": "Equipa",
+    "openNow": "Agora",
+    "licence": "Licença",
+    "recoloured": "imagem recolorida para as cores da marca",
+    "source": "Fonte",
+    "cedula": "Cédula profissional",
+    "areas": "Áreas de {service}",
+    "learnMore": "Saber mais",
+    "atClinic": "na Fisio Brio",
+    "forLight": "Para quem",
+    "forStrong": "é indicado",
+    "howLight": "Como",
+    "howStrong": "funciona"
+  },
+  "lang": {
+    "pt": "Português",
+    "en": "English"
+  },
+  "map": {
+    "load": "Mostrar mapa",
+    "note": "O mapa é fornecido pelo Google Maps, que pode guardar cookies quando é carregado."
+  },
+  "reviews": {
+    "source": "Google",
+    "allTitle": "Avaliações no Google"
+  }
+}

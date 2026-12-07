@@ -1,0 +1,648 @@
+@import "tailwindcss";
+
+/*
+ * Fisio Brio — "fotografia e ciano" (v3, 2026-11-17; glass and motion 2026-12-04).
+ * Full rules and roles: DESIGN.md. Colours come from the client's logo:
+ *   cyan    — the letter face: primary action, accents, and every coloured band
+ *   petrol  — the tagline "fisioterapia · saúde · bem-estar": text only, never
+ *             a surface (client, 2026-12-04: no dark green on the site)
+ *   paper / shell / mist — white and two cool tints of the cyan for surfaces
+ *   shade   — neutral scrim that darkens photographs under white text
+ * Warm and photographic: rounded pictures and cards, pill buttons, soft shadows
+ * only on things that float or lift, liquid glass only where something sits
+ * over a photograph or the scrolling page. Text on cyan is always petrol.
+ */
+@theme {
+  --color-paper: #ffffff;
+  --color-shell: #f4f9f9; /* page ground for alternating sections */
+  --color-mist: #e3f4f5; /* cyan tint: chips, tinted panels */
+  --color-line: #d5e7e9; /* dividers and card borders */
+  --color-cyan: #00b4c2; /* logo face */
+  --color-cyan-press: #00a9b6; /* hover/press of cyan fills; ink text on it 4.6:1 */
+  --color-cyan-deep: #007781; /* cyan as text: 5.3:1 on paper, 5.0:1 on shell, 4.7:1 on mist */
+  --color-ink: #063540; /* petrol (logo tagline): text only, never a surface */
+  --color-soft: #3c5259; /* secondary text: 8.3:1 on paper, 7.3:1 on mist */
+  --color-shade: #0b0f10; /* neutral photo scrim under white text (no petrol tint) */
+  --color-on-ink: #f2fafb; /* white text over shaded photographs */
+
+  /* Status, reserved for the first form (none ships yet). Success stays in the
+   * brand cyan: the client rejected greens. Text on its tint passes 5.3:1+. */
+  --color-success: var(--color-cyan-deep);
+  --color-warning: #8a5a00; /* 5.9:1 on paper */
+  --color-warning-tint: #fdf3dc;
+  --color-error: #b42318; /* 6.6:1 on paper */
+  --color-error-tint: #fdecea;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+
+  /* Type scale. Sizes that always pair with the same tracking or leading carry
+   * it here (--text-X--letter-spacing / --line-height), so pages don't repeat it. */
+  --text-small: 0.875rem;
+  --text-ui: 0.9375rem;
+  --text-ui-lg: 1rem; /* large buttons, cookie banner copy */
+  --text-nav: 1.75rem; /* mobile menu, first level */
+  --text-nav--letter-spacing: -0.025em;
+  --text-nav-sub: 1.125rem; /* mobile menu, second level */
+  --text-quote: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  --text-numeral: clamp(2.75rem, 2.4rem + 1.2vw, 3.5rem);
+  --text-numeral--letter-spacing: -0.04em;
+  --text-stat: clamp(2rem, 1.55rem + 1.5vw, 2.75rem); /* hero facts row */
+  --text-stat--letter-spacing: -0.03em;
+  --text-score: clamp(4.5rem, 3.5rem + 4vw, 7rem); /* the Google rating score (ReviewsBand) */
+  --text-score--letter-spacing: -0.05em;
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-lead: clamp(1.125rem, 1.04rem + 0.4vw, 1.3125rem);
+  --text-title: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-head: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem);
+  --text-display: clamp(2.75rem, 1.9rem + 4vw, 5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+
+  /* Radius scale. Nested shapes step down: inset inside card, panel inside
+   * card/pic, card inside frame. */
+  --radius-inset: 0.75rem; /* rows and pictures nested inside a card (menu items, hours box) */
+  --radius-panel: 1rem; /* glass labels inset in photo cards */
+  --radius-card: 1.25rem; /* cards, header bar, menus; glass panels inside frames */
+  --radius-pic: 1.5rem; /* photo cards and pictures */
+  --radius-frame: 2rem; /* big frames: hero, step cards, booking card, contact panel */
+
+  /* Depth, by role. */
+  --shadow-chip: 0 8px 20px -16px rgb(6 53 64 / 0.5); /* pills resting on a band */
+  --shadow-float: 0 18px 40px -18px rgb(6 53 64 / 0.4); /* small things that float: WhatsApp, chips on photos */
+  --shadow-lift: 0 24px 48px -28px rgb(6 53 64 / 0.45); /* photos, frames, menus, banners */
+  --shadow-cyan: 0 12px 28px -14px rgb(0 119 129 / 0.8); /* the primary cyan button (cyan-deep) */
+  --shadow-glass: inset 0 1px 0 0 rgb(255 255 255 / 0.85), inset 0 -1px 0 0 rgb(255 255 255 / 0.3),
+    0 10px 30px -16px rgb(6 53 64 / 0.22); /* light glass at rest */
+  --shadow-glass-raised: inset 0 1px 0 0 rgb(255 255 255 / 0.85), inset 0 -1px 0 0 rgb(255 255 255 / 0.3),
+    0 18px 40px -18px rgb(6 53 64 / 0.35); /* light glass once the page scrolls */
+
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+/* ── Liquid glass ──────────────────────────────────────────────────────
+ * One recipe: light glass carrying ink text, over anything the page scrolls
+ * under (the header) and over photographs (captions on photo cards). Tint
+ * raised 2026-12-04 (client's hero reference: a clean white bar) so it stays
+ * white, not grey, over the hero's dark side; still frosted, never thinner. */
+@utility glass-light {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-paper) 88%, transparent),
+    color-mix(in oklab, var(--color-paper) 74%, transparent)
+  );
+  border: 1px solid color-mix(in oklab, var(--color-paper) 60%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+}
+/* The header's own glass (client 2026-12-04: "mais transparência"): a thinner
+ * white tint than glass-light so the page shows through, more blur and a lift
+ * in brightness so ink text still reads over the hero photograph. */
+@utility glass-nav {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-paper) 60%, transparent),
+    color-mix(in oklab, var(--color-paper) 42%, transparent)
+  );
+  border: 1px solid color-mix(in oklab, var(--color-paper) 55%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.9) brightness(1.12);
+  backdrop-filter: blur(22px) saturate(1.9) brightness(1.12);
+}
+
+/* ── Interactive motion ────────────────────────────────────────────────
+ * fx-lift: rises 2px on hover (pointer devices only) and presses in on click.
+ *   It owns the element's transition, so don't add transition-* next to it.
+ * fx-shine: a soft band of light sweeps across a filled pill on hover, once,
+ *   and snaps back unseen when the pointer leaves. --shine sets its colour (white by default;
+ *   a cyan tint on white pills). Never on outlined pills at rest. */
+@utility fx-lift {
+  transition-property: color, background-color, border-color, box-shadow, translate, scale, rotate;
+  transition-duration: 300ms;
+  transition-timing-function: var(--ease-soft);
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -2px;
+    }
+  }
+  &:active {
+    translate: 0 0;
+    scale: 0.97;
+    transition-duration: 120ms;
+  }
+}
+@utility fx-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      var(--shine, color-mix(in oklab, var(--color-paper) 42%, transparent)) 50%,
+      transparent 70%
+    );
+    translate: -110% 0;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    &:hover::after {
+      translate: 110% 0;
+      transition: translate 900ms cubic-bezier(0.45, 0, 0.2, 1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+    scrollbar-color: var(--color-cyan) var(--color-shell);
+  }
+
+  body {
+    background: var(--color-shell); /* shows around the floating header */
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-ink);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cyan-deep);
+    outline-offset: 3px;
+  }
+
+  [data-tone="cyan"] :focus-visible {
+    outline-color: var(--color-ink);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-cyan);
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer components {
+  /* The page frame: max 80rem content, equal outer margins. */
+  .frame {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .frame {
+      padding-inline: 2rem;
+    }
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .grid-12 {
+      column-gap: 2rem;
+    }
+  }
+
+  /* Light, airy heading with a strong second voice: <h2 class="split-title">Light <strong>Strong</strong></h2> */
+  .split-title {
+    font-weight: 300;
+    letter-spacing: -0.03em;
+  }
+  .split-title strong {
+    font-weight: 700;
+    color: var(--color-cyan-deep);
+  }
+  /* On a cyan field the strong half turns petrol (cyan-deep would vanish). */
+  [data-tone="cyan"] .split-title strong {
+    color: var(--color-ink);
+  }
+
+  .plain-link {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+    transition: text-decoration-color 200ms;
+  }
+  .plain-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ── Motion ────────────────────────────────────────────────────────────
+ * Content is visible by default. The inline script adds .js to <html>;
+ * only then do [data-reveal] parts start lowered and rise once in view.
+ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(32px) scale(0.985);
+  filter: blur(8px);
+  transition:
+    opacity 900ms var(--ease-soft),
+    transform 1000ms var(--ease-soft),
+    filter 900ms var(--ease-soft);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.js [data-reveal].is-in,
+.reveal-all [data-reveal] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Hero headline lines rise from behind their own baseline. */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.mask-line > span {
+  display: block;
+  animation: rise 900ms var(--ease-soft) both;
+  animation-delay: calc(var(--l, 0) * 110ms + 80ms);
+}
+.after-mask {
+  animation: fade-up 700ms var(--ease-soft) both;
+  animation-delay: 380ms;
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Slow settle on hero photographs. */
+.settle {
+  animation: settle 1600ms var(--ease-soft) both;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+/* Floating header drops into place on first load. */
+.header-float {
+  animation: header-in 800ms var(--ease-soft) both;
+}
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+/* Home hero: the frame settles in, the photograph slowly pulls back. */
+.hero-frame {
+  animation: frame-in 1100ms var(--ease-soft) both;
+}
+.hero-media {
+  animation: hero-pull 2600ms var(--ease-soft) both;
+}
+@keyframes frame-in {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+}
+@keyframes hero-pull {
+  from {
+    transform: scale(1.14);
+  }
+}
+/* Photographs open like a curtain when their section comes into view
+ * (any .pic-wipe inside, or being, a [data-reveal] part). */
+.js [data-reveal] .pic-wipe,
+.js .pic-wipe[data-reveal] {
+  clip-path: inset(14% 0 0 0 round var(--radius-frame));
+  transition: clip-path 1100ms var(--ease-soft);
+  transition-delay: calc(var(--d, 0) * 80ms + 120ms);
+}
+.js [data-reveal].is-in .pic-wipe,
+.js .pic-wipe[data-reveal].is-in {
+  clip-path: inset(0 0 0 0 round var(--radius-frame));
+}
+
+/* Gentle parallax on photographs while they cross the viewport
+ * (scroll-driven; browsers without view timelines simply show them still). */
+@supports (animation-timeline: view()) {
+  .drift img {
+    animation: drift linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.12) translateY(-4%);
+  }
+  to {
+    transform: scale(1.12) translateY(4%);
+  }
+}
+
+/* Scroll-linked motion (view timelines; browsers without them get the still page).
+ *  - Home hero leaving the screen: the frame recedes, the words lift and fade,
+ *    the photograph sinks behind them (slower than the page, a parallax).
+ *  - .grow-in: a wide card grows to full size as it scrolls into view.
+ *  - .draw-x: a connector line draws itself from the left as it comes in.
+ *  - .footer-logo: the big footer logo rises into place as the page ends. */
+@supports (animation-timeline: view()) {
+  .draw-x {
+    transform-origin: 0 50%;
+    animation: grow-x linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+  .footer-logo {
+    view-timeline: --flogo block;
+  }
+  .footer-logo > * {
+    animation: logo-rise linear both;
+    animation-timeline: --flogo;
+    animation-range: entry 0% entry 100%;
+  }
+  .hero-frame {
+    view-timeline: --hero block;
+    animation:
+      frame-in 1100ms var(--ease-soft) both,
+      hero-recede linear both;
+    animation-timeline: auto, --hero;
+    animation-range: normal, exit 0% exit 100%;
+  }
+  .hero-media {
+    animation:
+      hero-pull 2600ms var(--ease-soft) both,
+      hero-sink linear both;
+    animation-timeline: auto, --hero;
+    animation-range: normal, exit 0% exit 100%;
+  }
+  .hero-out {
+    animation: hero-out linear both;
+    animation-timeline: --hero;
+    animation-range: exit 0% exit 65%;
+  }
+  .grow-in {
+    animation: grow-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+@keyframes logo-rise {
+  from {
+    translate: 0 40%;
+    opacity: 0.1;
+    filter: blur(8px);
+  }
+}
+@keyframes hero-recede {
+  to {
+    scale: 0.9;
+  }
+}
+@keyframes hero-sink {
+  to {
+    scale: 1.12;
+    translate: 0 6%;
+  }
+}
+@keyframes hero-out {
+  to {
+    opacity: 0;
+    translate: 0 -14%;
+  }
+}
+@keyframes grow-in {
+  from {
+    scale: 0.9;
+  }
+}
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* The WhatsApp button sends out a soft cyan ring every few seconds. */
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-cyan);
+  opacity: 0;
+  animation: pulse-ring 3.6s var(--ease-soft) 2s infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    scale: 1;
+    opacity: 0.5;
+  }
+  55%,
+  100% {
+    scale: 1.75;
+    opacity: 0;
+  }
+}
+
+/* Slow breathing zoom for full-bleed background photos. */
+.breathe {
+  animation: breathe 18s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* Accordions (<details class="faq-item">): the answer slides open and fades in.
+ * Uses ::details-content + interpolate-size where supported (Chromium); other
+ * browsers open instantly, the content is always in the page. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 550ms var(--ease-soft),
+    content-visibility 550ms allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+.faq-item .faq-answer {
+  opacity: 0;
+  translate: 0 -0.5rem;
+  transition:
+    opacity 450ms var(--ease-soft),
+    translate 550ms var(--ease-soft);
+}
+.faq-item[open] .faq-answer {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 90ms;
+}
+
+/* Rating stars pop in one after another when their block comes into view. */
+.js [data-reveal] .star-pop {
+  opacity: 0;
+  scale: 0.4;
+}
+.js [data-reveal].is-in .star-pop {
+  animation: star-pop 700ms var(--ease-soft) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 250ms);
+}
+.reveal-all .star-pop {
+  opacity: 1;
+  scale: 1;
+}
+@keyframes star-pop {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -25deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.18;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+/* Situations list: the active item's line fills while it waits to advance. */
+.auto-fill {
+  transform-origin: 0 50%;
+  animation: grow-x 6s linear both;
+}
+
+/* Home-visit route: the dashed path flows towards the house; the house bobs. */
+.dash-flow {
+  stroke-dasharray: 2 9;
+  animation: dash-flow 1.4s linear infinite;
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+.bob {
+  animation: bob 4.5s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  to {
+    translate: 0 -6px;
+  }
+}
+
+/* Page-change loader (components/layout/RouteLoader.tsx, client 2026-12-05):
+   the thin cyan line that runs under the logo while the next page loads. */
+.route-loader-bar {
+  animation: route-bar 1.1s ease-in-out infinite;
+}
+@keyframes route-bar {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .js [data-reveal] .pic-wipe,
+  .js .pic-wipe[data-reveal] {
+    clip-path: none;
+  }
+  /* Scroll-driven animations ignore the durations above: switch them off by name. */
+  .drift img,
+  .breathe,
+  .hero-frame,
+  .hero-media,
+  .hero-out,
+  .grow-in,
+  .draw-x,
+  .footer-logo > *,
+  .auto-fill,
+  .dash-flow,
+  .bob,
+  .route-loader-bar,
+  .pulse-ring::before {
+    animation: none !important;
+  }
+  .js [data-reveal] .star-pop {
+    opacity: 1;
+    scale: 1;
+  }
+  .fx-lift:hover,
+  .fx-lift:active {
+    translate: none;
+    scale: none;
+  }
+  .fx-shine::after {
+    display: none;
+  }
+}

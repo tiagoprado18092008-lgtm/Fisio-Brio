@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T12:00:00Z",
+  "title": "Design System: Fisio Brio",
+  "extensions": {
+    "colorMeta": {
+      "cyan": { "role": "primary", "displayName": "Logo Cyan", "canonical": "#00b4c2", "tonalRamp": ["#00353a", "#00525a", "#007079", "#009eab", "#00b4c2", "#5fd0d9", "#a8e6eb", "#e6f6f8"] },
+      "cyan-press": { "role": "primary", "displayName": "Pressed Cyan", "canonical": "#00a9b6", "tonalRamp": ["#00353a", "#00525a", "#007079", "#009eab", "#00b4c2", "#5fd0d9", "#a8e6eb", "#e6f6f8"] },
+      "ink": { "role": "neutral", "displayName": "Engraving Ink", "canonical": "#06131b", "tonalRamp": ["#06131b", "#12252f", "#243843", "#3b4d56", "#5f727b", "#9db3ba", "#d3e1e4", "#f2fafb"] },
+      "ink-2": { "role": "neutral", "displayName": "Second Ink", "canonical": "#12252f", "tonalRamp": ["#06131b", "#12252f", "#243843", "#3b4d56", "#5f727b", "#9db3ba", "#d3e1e4", "#f2fafb"] },
+      "soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#3b4d56", "tonalRamp": ["#06131b", "#12252f", "#243843", "#3b4d56", "#5f727b", "#9db3ba", "#d3e1e4", "#f2fafb"] },
+      "paper": { "role": "neutral", "displayName": "Atlas Paper", "canonical": "#ffffff", "tonalRamp": ["#06131b", "#3b4d56", "#9db3ba", "#d3e1e4", "#e6f6f8", "#f2fafb", "#f8fcfd", "#ffffff"] },
+      "mist": { "role": "neutral", "displayName": "Plate Mist", "canonical": "#e6f6f8", "tonalRamp": ["#00353a", "#007079", "#00b4c2", "#5fd0d9", "#a8e6eb", "#cdeff2", "#e6f6f8", "#ffffff"] },
+      "on-ink": { "role": "neutral", "displayName": "Ink-Page White", "canonical": "#f2fafb", "tonalRamp": ["#06131b", "#12252f", "#243843", "#3b4d56", "#5f727b", "#9db3ba", "#d3e1e4", "#f2fafb"] },
+      "on-ink-soft": { "role": "neutral", "displayName": "Ink-Page Grey", "canonical": "#9db3ba", "tonalRamp": ["#06131b", "#12252f", "#243843", "#3b4d56", "#5f727b", "#9db3ba", "#d3e1e4", "#f2fafb"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home masthead h1 and inner-page hero h1, set in masked lines on the column-6 axis. wdth 112% on phones, 125% from sm." },
+      "head": { "displayName": "Head", "purpose": "Home section titles, closing-band titles, the big figure in the mosaic." },
+      "title": { "displayName": "Title", "purpose": "Service-page section titles; large set paragraphs (team drop cap, letter opening, audience answer, benefits)." },
+      "lead": { "displayName": "Lead", "purpose": "Standfirsts and intros; at 700-800 and wdth 108-115% for tile titles, service names and sub-headings." },
+      "body": { "displayName": "Body", "purpose": "Default running text, 17-19px." },
+      "reading": { "displayName": "Reading", "purpose": "Long-form paragraphs (service pages, legal text, FAQ, letter body), max 62ch, line-height 1.55-1.6." },
+      "small": { "displayName": "Small", "purpose": "Captions, plate labels, fact labels, breadcrumb, legal line." }
+    },
+    "shadows": [
+      { "name": "header-lift", "value": "0 10px 30px -24px rgb(6 19 27 / 0.6)", "purpose": "Sticky header, only after 60px of scroll." },
+      { "name": "menu-drop", "value": "0 24px 48px -20px rgb(6 19 27 / 0.4)", "purpose": "Desktop navigation dropdown panels." },
+      { "name": "float", "value": "0 12px 28px -10px rgb(6 19 27 / 0.55)", "purpose": "The fixed WhatsApp button." }
+    ],
+    "motion": [
+      { "name": "ease-print", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The single easing for reveals, masked lines, panel expansion and menus." },
+      { "name": "reveal", "value": "opacity + translateY(24px) 700ms ease-print, delay var(--d) x 80ms", "purpose": "Rise-once on [data-reveal] when in view; gated on html.js, 3s failsafe adds .reveal-all." },
+      { "name": "mask-line", "value": "translateY(105%) to 0, 900ms ease-print, delay var(--l) x 110ms + 80ms", "purpose": "Headline lines rise from behind their own baseline." },
+      { "name": "after-mask", "value": "fade-up 16px 700ms ease-print, delay 420ms", "purpose": "Standfirst and actions following a masked headline." },
+      { "name": "drift", "value": "scale(1.07) translateY(-1.5%), 22s ease-in-out infinite alternate", "purpose": "Slow drift on masthead and page-hero plates." },
+      { "name": "panel-grow", "value": "flex-grow 500ms ease-print", "purpose": "Hovered masthead plate (grow 7) and place-band panel (grow 6) widen." },
+      { "name": "state", "value": "200ms", "purpose": "Button fills, link underlines, arrow nudge (translate-x 4px)." },
+      { "name": "reduced-motion", "value": "durations 0.01ms, single iteration, reveals shown", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "26rem" },
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "64rem" },
+      { "name": "xl", "value": "80rem" },
+      { "name": "2xl", "value": "96rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (cyan)",
+      "kind": "button",
+      "refersTo": "button-cyan-lg",
+      "description": "The primary action on paper and ink grounds: flat cyan, ink text, square, wide bold label.",
+      "html": "<a class=\"ds-btn-cyan\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\"/><path d=\"M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4\"/></svg><span>Marcar consulta</span></a>",
+      "css": ".ds-btn-cyan { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3.5rem; padding: 0 1.75rem; background: var(--color-cyan, #00b4c2); color: var(--color-ink, #06131b); font-family: var(--font-sans, Archivo, system-ui, sans-serif); font-weight: 700; font-stretch: 110%; font-size: 1.125rem; text-decoration: none; border-radius: 0; transition: background-color 200ms, color 200ms, transform 200ms; } .ds-btn-cyan:hover { background: var(--color-cyan-press, #009eab); } .ds-btn-cyan:active { transform: translateY(1px); } .ds-btn-cyan:focus-visible { outline: 3px solid var(--color-ink, #06131b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The primary action on cyan grounds, or a strong secondary on paper.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Ler avaliações no Google</a>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; background: var(--color-ink, #06131b); color: var(--color-on-ink, #f2fafb); font-family: var(--font-sans, Archivo, system-ui, sans-serif); font-weight: 700; font-stretch: 110%; font-size: 1rem; text-decoration: none; border-radius: 0; transition: background-color 200ms, transform 200ms; } .ds-btn-ink:hover { background: var(--color-ink-2, #12252f); } .ds-btn-ink:active { transform: translateY(1px); } .ds-btn-ink:focus-visible { outline: 3px solid var(--color-ink, #06131b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action on paper or cyan: 2px ink stroke that fills ink on hover.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Conhecer a equipa</a>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; background: transparent; color: var(--color-ink, #06131b); border: 2px solid var(--color-ink, #06131b); border-radius: 0; font-family: var(--font-sans, Archivo, system-ui, sans-serif); font-weight: 700; font-stretch: 110%; text-decoration: none; transition: background-color 200ms, color 200ms; } .ds-btn-line:hover { background: var(--color-ink, #06131b); color: var(--color-on-ink, #f2fafb); } .ds-btn-line:focus-visible { outline: 3px solid var(--color-ink, #06131b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Sticky paper header: logo, bold underlined-on-hover links, cyan booking button, ink menu button on smaller screens.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-logo\">Fisio Brio</span><nav><a href=\"#\" aria-current=\"page\">Sobre</a><a href=\"#\">Serviços <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></a><a href=\"#\">Equipa</a><a href=\"#\">Contactos</a></nav><a class=\"ds-nav-book\" href=\"#\">Marcar consulta</a></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1rem; height: 5rem; padding: 0 2rem; background: var(--color-paper, #fff); color: var(--color-ink, #06131b); font-family: var(--font-sans, Archivo, system-ui, sans-serif); } .ds-nav-logo { font-weight: 800; font-stretch: 125%; font-size: 1.5rem; color: var(--color-cyan, #00b4c2); -webkit-text-stroke: 1px var(--color-ink, #06131b); } .ds-nav nav { margin-left: auto; display: flex; } .ds-nav nav a { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 2.75rem; padding: 0 0.75rem; font-weight: 700; color: inherit; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 2px; } .ds-nav nav a:hover, .ds-nav nav a[aria-current=page] { text-decoration: underline; } .ds-nav-book { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.25rem; background: var(--color-cyan, #00b4c2); color: var(--color-ink, #06131b); font-weight: 700; font-stretch: 110%; text-decoration: none; transition: background-color 200ms; } .ds-nav-book:hover { background: var(--color-cyan-press, #009eab); } .ds-nav a:focus-visible { outline: 3px solid var(--color-ink, #06131b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Audience Tabs",
+      "kind": "chip",
+      "refersTo": "audience-tab",
+      "description": "The live selector's tabs on a cyan page: square 2px ink outlines, selected fills ink.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\" class=\"ds-tab\">Bebés e crianças</button><button role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">Desportistas</button><button role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">Seniores</button></div>",
+      "css": ".ds-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 2rem; background: var(--color-cyan, #00b4c2); } .ds-tab { min-height: 3rem; padding: 0 1rem; border: 2px solid var(--color-ink, #06131b); border-radius: 0; background: transparent; color: var(--color-ink, #06131b); font-family: var(--font-sans, Archivo, system-ui, sans-serif); font-weight: 700; font-size: 1rem; cursor: pointer; transition: background-color 200ms, color 200ms; } .ds-tab:hover { background: rgb(6 19 27 / 0.1); } .ds-tab[aria-selected=true] { background: var(--color-ink, #06131b); color: var(--color-on-ink, #f2fafb); } .ds-tab:active { transform: translateY(1px); } .ds-tab:focus-visible { outline: 3px solid var(--color-ink, #06131b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Mosaic Tiles",
+      "kind": "card",
+      "refersTo": "mosaic-tile-cyan",
+      "description": "WhyMosaic: unlike square tiles on their own grounds, 0.5rem apart, no icons, no borders.",
+      "html": "<div class=\"ds-mosaic\"><div class=\"ds-tile ds-tile-cyan\"><p class=\"ds-tile-fig\">5</p><p class=\"ds-tile-cap\">profissionais no mesmo espaço.</p></div><div class=\"ds-tile ds-tile-ink\"><h3>Equipa jovem</h3><p>Atenta, atualizada e próxima.</p></div><div class=\"ds-tile ds-tile-mist ds-wide\"><h3>Qualidade do serviço</h3><p>Tempo para ouvir e explicar cada passo.</p></div></div>",
+      "css": ".ds-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-family: var(--font-sans, Archivo, system-ui, sans-serif); } .ds-tile { padding: 2rem; border-radius: 0; } .ds-wide { grid-column: span 2; } .ds-tile h3 { margin: 0; font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.1; font-weight: 800; font-stretch: 115%; letter-spacing: -0.035em; } .ds-tile p { margin: 0.75rem 0 0; } .ds-tile-cyan { background: var(--color-cyan, #00b4c2); color: var(--color-ink, #06131b); } .ds-tile-ink { background: var(--color-ink, #06131b); color: var(--color-on-ink, #f2fafb); } .ds-tile-ink p { color: var(--color-on-ink-soft, #9db3ba); } .ds-tile-mist { background: var(--color-mist, #e6f6f8); color: var(--color-ink, #06131b); } .ds-tile-fig { margin: 0; font-size: clamp(2rem, 1.3rem + 3.2vw, 4rem); line-height: 0.85; font-weight: 800; font-stretch: 125%; } .ds-tile-cap { font-size: 0.875rem; font-weight: 700; }"
+    },
+    {
+      "name": "Services Index Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "ServicesTable row: category in soft, service name wide and bold, 'Saber mais' with an arrow; no rules between rows.",
+      "html": "<ul class=\"ds-index\"><li><a href=\"#\"><span class=\"ds-cat\">Fisioterapia</span><span class=\"ds-name\">Fisioterapia</span><span class=\"ds-more\">Saber mais <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></span></a></li><li><a href=\"#\"><span class=\"ds-cat\">Fisioterapia</span><span class=\"ds-name\">RPG</span><span class=\"ds-more\">Saber mais <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></span></a></li></ul>",
+      "css": ".ds-index { list-style: none; margin: 0; padding: 0; font-family: var(--font-sans, Archivo, system-ui, sans-serif); color: var(--color-ink, #06131b); } .ds-index a { display: grid; grid-template-columns: 9rem 1fr auto; align-items: baseline; column-gap: 1rem; padding: 0.75rem 0; color: inherit; text-decoration: none; } .ds-cat { color: var(--color-soft, #3b4d56); } .ds-name { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.25; font-weight: 700; font-stretch: 110%; } .ds-more { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.875rem; font-weight: 700; } .ds-more svg { transition: transform 200ms; } .ds-index a:hover .ds-name { text-decoration: underline; text-decoration-thickness: 2px; } .ds-index a:hover svg { transform: translateX(4px); } .ds-index a:focus-visible { outline: 3px solid var(--color-ink, #06131b); outline-offset: 3px; }"
+    },
+    {
+      "name": "FAQ Reading Text",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "FaqText: questions as bold run-ins inside continuous reading text, two columns from md. No toggles, no boxes.",
+      "html": "<div class=\"ds-faq\"><p><strong>Preciso de prescrição médica?</strong> Não. Pode marcar diretamente; se trouxer exames ou relatórios, ajudam na avaliação.</p><p><strong>Quanto tempo dura uma sessão?</strong> Depende do serviço e do plano combinado na primeira consulta.</p></div>",
+      "css": ".ds-faq { columns: 2; column-gap: 3.5rem; font-family: var(--font-sans, Archivo, system-ui, sans-serif); color: var(--color-ink, #06131b); } .ds-faq p { margin: 0 0 1.25rem; line-height: 1.55; break-inside: avoid; } .ds-faq strong { font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Two-Colour Anatomical Atlas",
+    "overview": "The site is printed, not decorated. Every colour comes from the client's logo: the cyan of its letter faces, the near-black ink of its outline and engraving line, and the white of the engraved heart, brain and spine. Pages read like plates and pages of an old anatomical atlas reissued in two inks: whole fields of cyan or ink, Vesalius and Wellcome engravings recoloured ink-on-cyan or ink-on-paper, Penafiel photographs in greyscale, and one wide, heavy family set like a printed report.\n\nDensity is editorial: generous section breathing (7–9rem vertical), a 12-column grid with a single hanging axis at the start of column 6 (about 42%), and compositions that change from section to section (a gutterless plate band, an index table pushed right, a mosaic of unlike tiles, a paragraph with a drop-cap emblem, unequal photographic panels, a letter). Depth comes from ground changes, never from shadows; shape is always square.\n\nMotion is quiet and printerly: headline lines rise from behind their own baseline, plates drift slowly, parts rise once as they enter view, panels widen on hover. Content is visible without JavaScript and all motion yields to reduced-motion.",
+    "keyCharacteristics": [
+      "Two inks and paper: cyan and ink on white, with one tone step each (mist, ink-2).",
+      "One family, Archivo: wide (wdth 110–125%) and heavy (800) for titles, normal width for reading.",
+      "Square corners on every button, tile, picture and panel.",
+      "Flat at rest: no gradients, no hairlines, no shadows except on things that float.",
+      "12-column grid; headings and body hang from the column-6 axis, standfirsts bottom-aligned to its left.",
+      "Imagery is credited open-collection engraving and greyscale place photography until the clinic's own photos land."
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Every colour on the site is cyan, ink, paper or one of their single tone steps. A new hue, including a WhatsApp green or a status colour, is a new ink; do not add one.", "section": "colors" },
+      { "name": "The Ink-on-Cyan Rule", "body": "Text and icons on cyan are always ink. White on cyan fails contrast and is never used.", "section": "colors" },
+      { "name": "The Whole-Field Rule", "body": "Cyan and ink are applied as whole grounds (full sections, full tiles, full plates) or as solid fills on actions, never as thin accents, rules or tinted text on paper. The one exception is the cyan step numbers in the service \"how it works\" band on ink.", "section": "colors" },
+      { "name": "The Wide Title Rule", "body": "Every heading is Archivo 800 with negative tracking (-0.035em) and font-stretch between 108% and 125%; the wider the title, the larger it is. Reading text is never stretched.", "section": "typography" },
+      { "name": "The One Family Rule", "body": "Archivo is the only typeface. Do not pair it with a second display or body face.", "section": "typography" },
+      { "name": "The No-Kicker Rule", "body": "A heading opens its section. Nothing small and bold sits above a heading to announce it.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "Nothing in the page flow casts a shadow. Only the scrolled header, open menus and the floating WhatsApp button do.", "section": "elevation" },
+      { "name": "The No-Gradient Rule", "body": "No gradients anywhere: not on grounds, not on text, not on images.", "section": "elevation" },
+      { "name": "The Square Rule", "body": "If it has a corner, the corner is square.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do use only cyan, ink, paper and their single tone steps (mist, ink-2, soft, on-ink, on-ink-soft).",
+      "Do set ink text on cyan, always.",
+      "Do apply cyan and ink as whole grounds or solid action fills.",
+      "Do set every heading in Archivo 800, wide (108–125%), tracked -0.035em.",
+      "Do hang titles and body from the column-6 axis, with the standfirst bottom-aligned to its left.",
+      "Do keep every corner square.",
+      "Do separate sections by changing ground, and list groups by space.",
+      "Do recolour engravings ink-on-cyan or ink-on-paper, show Penafiel photographs in greyscale, and credit them on /creditos.",
+      "Do keep content visible without JavaScript and respect reduced motion."
+    ],
+    "donts": [
+      "Don't use gradients.",
+      "Don't cast shadows at rest; only the scrolled header, open menus and the floating WhatsApp button lift.",
+      "Don't draw hairline rules, dividers or card outlines; the only stroke is the 2px border of line buttons and tabs.",
+      "Don't put a kicker or eyebrow label above a heading.",
+      "Don't build grids of icon-tile cards.",
+      "Don't use pills or rounded corners.",
+      "Don't add a second typeface.",
+      "Don't put white text on cyan.",
+      "Don't invent testimonials, ratings or figures."
+    ]
+  }
+}
