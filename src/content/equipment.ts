@@ -69,7 +69,7 @@ export const equipment = {
         pt: "Compressão sequencial nas pernas, com botas próprias, para pernas pesadas e cansadas.",
         en: "Sequential compression of the legs with dedicated boots, for heavy, tired legs.",
       },
-      photo: "lymphastim",
+      photo: "pressoterapiaBotas",
       position: "50% 58%",
     },
     {

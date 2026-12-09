@@ -342,6 +342,13 @@ export const contactPage = {
     "We are at Rua de Carvalho de Baixo, n.º 19, in Oldrões, Penafiel. The button below opens directions in Google Maps from wherever you are.",
   ),
   legalTitle: l("Dados da empresa", "Company details"),
+  bookingTitle: { light: l("Marque", "Book"), strong: l("online", "online") },
+  bookingText: l(
+    "Escolha o serviço, o profissional e a hora que lhe dá jeito. Recebe a confirmação por email.",
+    "Choose the service, the professional and a time that suits you. You will get a confirmation by email.",
+  ),
+  bookingFrameTitle: l("Marcação online da Fisio Brio", "Fisio Brio online booking"),
+  bookingOpen: l("Abrir numa página à parte", "Open in a separate page"),
   emailText: l("Para pedidos de informação, documentos e candidaturas.", "For enquiries, documents and job applications."),
   emailAction: l("Enviar email", "Send an email"),
 };

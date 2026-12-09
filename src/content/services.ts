@@ -458,8 +458,9 @@ export const services: Service[] = [
       },
     },
     image: img("osteopatia", "Consulta de osteopatia na Fisio Brio", "Osteopathy appointment at Fisio Brio"),
-    visual: "osteopatiaManual",
-    visualDetail: "osteopatiaDetalhe",
+    visual: "osteopatiaNuca",
+    // Client 2026-12-09: hands at the nape on top, the foot below.
+    visualDetail: "mobilizacao",
   },
   {
     slug: "osteopatia-pediatrica",

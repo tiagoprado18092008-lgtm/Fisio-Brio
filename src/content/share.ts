@@ -35,7 +35,7 @@ export const shareImages: Record<string, ShareImage> = {
   "/servicos": img("/og/servicos.jpg", "Sala de exercício da Fisio Brio, com bolas e espaldar", "The Fisio Brio exercise room, with balls and wall bars"),
   "/fisioterapia": img("/og/fisioterapia.jpg", "Fisioterapia com ultrassom na coxa", "Physiotherapy with ultrasound on the thigh"),
   "/rpg": img("/og/rpg.jpg", "Fisioterapeuta a avaliar a postura da coluna de um paciente", "A physiotherapist assessing a patient's spinal posture"),
-  "/osteopatia": img("/og/osteopatia.jpg", "Osteopatia: terapia manual no tórax e na cervical", "Osteopathy: hands-on treatment of the chest and neck"),
+  "/osteopatia": img("/og/osteopatia-nuca.jpg", "Osteopatia: mãos na nuca de um paciente deitado", "Osteopathy: hands at the nape of a patient lying down"),
   "/osteopatia-pediatrica": img("/og/osteopatia-pediatrica.jpg", "Osteopatia pediátrica suave num bebé", "Gentle paediatric osteopathy with a baby"),
   "/fisioterapia-ao-domicilio": brandShareImage,
   "/pilates-clinico": img(
@@ -54,7 +54,7 @@ export const shareImages: Record<string, ShareImage> = {
     "Elásticos, rolos e espaldar para o regresso ao treino",
     "Resistance bands, foam rollers and wall bars for returning to training",
   ),
-  "/fisioterapia/pos-operatoria": img("/og/pos-operatoria.jpg", "Pressoterapia nas pernas durante a recuperação", "Pressotherapy on the legs during recovery"),
+  "/fisioterapia/pos-operatoria": img("/og/pos-operatoria-exercicio.jpg", "Exercício orientado pela fisioterapeuta na recuperação", "An exercise guided by the physiotherapist during recovery"),
   "/fisioterapia/equipamentos": img(
     "/og/equipamentos.jpg",
     "Sala de terapias da Fisio Brio com os equipamentos",

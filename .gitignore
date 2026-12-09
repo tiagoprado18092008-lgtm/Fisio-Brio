@@ -57,3 +57,6 @@ next-env.d.ts
 
 # working images from the rejected v2 design (engravings, stock); not used by the site
 /assets/
+
+# graphify (local knowledge graph)
+/graphify-out/

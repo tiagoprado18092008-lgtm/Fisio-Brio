@@ -6,7 +6,7 @@
  */
 
 /** Zappy online booking link. While unset, every "Marcar" button opens WhatsApp. */
-export const ZAPPY_URL = process.env.NEXT_PUBLIC_ZAPPY_URL || "[CONFIRMAR]";
+export const ZAPPY_URL = process.env.NEXT_PUBLIC_ZAPPY_URL || "https://zappysoftware.com/m/fisiobrio";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fisiobrio.pt";
 

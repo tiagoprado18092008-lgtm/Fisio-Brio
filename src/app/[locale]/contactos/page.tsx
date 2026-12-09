@@ -8,6 +8,7 @@ import { photos } from "@/content/images";
 import type { Locale } from "@/content/types";
 import { lcFirst, tr } from "@/lib/i18n";
 import { metaFor, pageText } from "@/lib/page";
+import { ZAPPY_URL, hasZappy } from "@/config/site";
 import { rv } from "@/lib/reveal";
 import { cn } from "@/lib/cn";
 import { Actions } from "@/components/ui/Actions";
@@ -135,6 +136,40 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           ))}
         </ul>
       </section>
+
+      {/* Online booking: the clinic's Zappy page, embedded (client 2026-12-09) */}
+      {hasZappy && (
+        <section id="marcar" aria-labelledby="booking-title" className="scroll-mt-28 bg-paper pb-20 lg:pb-28">
+          <div className="frame">
+            <div {...rv(0)} className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 id="booking-title" className="split-title text-head">
+                  {tr(contactPage.bookingTitle.light, locale)} <strong>{tr(contactPage.bookingTitle.strong, locale)}</strong>
+                </h2>
+                <p className="mt-3 max-w-[52ch] leading-relaxed text-soft">{tr(contactPage.bookingText, locale)}</p>
+              </div>
+              <a
+                href={ZAPPY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="click_zappy"
+                className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-cyan-deep underline underline-offset-4"
+              >
+                {tr(contactPage.bookingOpen, locale)}
+                <ArrowUpRight className="size-4" aria-hidden />
+              </a>
+            </div>
+            <div {...rv(1)} className="mt-8 overflow-hidden rounded-frame border border-line bg-paper shadow-lift">
+              <iframe
+                src={ZAPPY_URL}
+                title={tr(contactPage.bookingFrameTitle, locale)}
+                loading="lazy"
+                className="block h-[52rem] w-full"
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Hours + map */}
       <section aria-labelledby="hours-title" className="bg-shell py-20 lg:py-28">

@@ -85,6 +85,26 @@ export const photos = {
     licence: "",
     source: "",
   },
+  /** Osteopathy header (client 2026-12-09: the old one, RPG_06, was wrong). RPG_05 cropped 3:2 around the hands at the nape. */
+  osteopatiaNuca: {
+    src: "/images/servicos/osteopatia-nuca.jpg",
+    width: 2560,
+    height: 1707,
+    alt: { pt: "Osteopata com as mãos na nuca e no tórax de um paciente deitado", en: "An osteopath with her hands at the nape and chest of a patient lying down" },
+    credit: OWN,
+    licence: "",
+    source: "",
+  },
+  /** Pressotherapy boots and trousers on a patient (Osteopatia_03), for the equipment card. */
+  pressoterapiaBotas: {
+    src: "/images/detalhe/pressoterapia-botas.jpg",
+    width: 1707,
+    height: 2560,
+    alt: { pt: "Botas e calças de pressoterapia colocadas numa paciente deitada", en: "Pressotherapy boots and trousers fitted on a patient lying down" },
+    credit: OWN,
+    licence: "",
+    source: "",
+  },
   osteopatiaManual: {
     src: "/images/detalhe/osteopatia-2.jpg",
     width: 2560,

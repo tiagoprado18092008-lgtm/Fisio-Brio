@@ -206,7 +206,7 @@ export const subServices: SubService[] = [
       pt: "Olá! Fui operado(a) e gostaria de marcar reabilitação pós-operatória.",
       en: "Hello! I have had surgery and would like to book post-operative rehabilitation.",
     },
-    visual: "pressoterapia",
+    visual: "pilatesDetalhe",
     visualDetail: "sala",
   },
   {
@@ -269,7 +269,7 @@ export const subServices: SubService[] = [
     },
     visual: "salaEquipamento",
     // Pressotherapy in use: the device close-ups (ecógrafo included) are in the equipment grid below.
-    visualDetail: "pressoterapia",
+    visualDetail: "salaTerapias",
     equipment: true,
   },
 ];
