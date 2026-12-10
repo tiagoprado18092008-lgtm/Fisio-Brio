@@ -9,7 +9,7 @@ export const generalFaq: L<{ q: string; a: string }[]> = {
   pt: [
     {
       q: "Como posso marcar uma consulta?",
-      a: "Online, por WhatsApp para o 913 628 058 ou por telefone para o 255 093 487 (chamada para a rede fixa nacional).",
+      a: "Online, aqui no site (a forma mais rápida), ou por WhatsApp para o 913 628 058 ou por telefone para o 255 093 487 (chamada para a rede fixa nacional).",
     },
     {
       q: "Qual é o horário da clínica?",
@@ -31,7 +31,7 @@ export const generalFaq: L<{ q: string; a: string }[]> = {
   en: [
     {
       q: "How can I book an appointment?",
-      a: "Online, on WhatsApp at +351 913 628 058 or by phone on +351 255 093 487 (call to a Portuguese landline).",
+      a: "Online, right here on the site (the quickest way), or on WhatsApp at +351 913 628 058 or by phone on +351 255 093 487 (call to a Portuguese landline).",
     },
     {
       q: "What are the clinic's opening hours?",

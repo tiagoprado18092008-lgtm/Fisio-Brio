@@ -108,15 +108,15 @@ export const pages = {
     seo: seo(
       [
         "Contactos, horário e morada em Penafiel",
-        "Marque consulta na Fisio Brio por WhatsApp, telefone ou email. Morada em Oldrões, Penafiel, horário de funcionamento e como chegar.",
+        "Marque consulta na Fisio Brio online, por WhatsApp ou telefone. Morada em Oldrões, Penafiel, horário de funcionamento e como chegar.",
         "Contactos · Fisio Brio",
-        "WhatsApp, telefone, morada em Oldrões e horário. Fale connosco para marcar.",
+        "Marcação online, WhatsApp, telefone, morada em Oldrões e horário.",
       ],
       [
         "Contact, opening hours and address, Penafiel",
-        "Book at Fisio Brio on WhatsApp, by phone or by email. Our address in Oldrões, Penafiel, opening hours and how to get here.",
+        "Book at Fisio Brio online, on WhatsApp or by phone. Our address in Oldrões, Penafiel, opening hours and how to get here.",
         "Contact · Fisio Brio",
-        "WhatsApp, phone, our address in Oldrões and opening hours. Get in touch to book.",
+        "Online booking, WhatsApp, phone, our address in Oldrões and opening hours.",
       ],
     ),
   },

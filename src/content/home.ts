@@ -297,16 +297,16 @@ export const home = {
     title: { pt: { light: "Perguntas", strong: "frequentes" }, en: { light: "Frequently asked", strong: "questions" } } satisfies Split,
     intro: { pt: "As dúvidas mais comuns antes de marcar.", en: "The most common questions before booking." },
     help: {
-      pt: { title: "Não encontrou a sua pergunta?", text: "Fale connosco por WhatsApp ou telefone. Respondemos dentro do horário da clínica." },
-      en: { title: "Didn't find your question?", text: "Talk to us on WhatsApp or by phone. We reply during clinic opening hours." },
+      pt: { title: "Não encontrou a sua pergunta?", text: "Fale connosco por WhatsApp ou telefone, ou marque já online. Respondemos dentro do horário da clínica." },
+      en: { title: "Didn't find your question?", text: "Talk to us on WhatsApp or by phone, or book online now. We reply during clinic opening hours." },
     },
   },
 
   contact: {
     title: { pt: "Marque a sua consulta", en: "Book your appointment" },
     sentence: {
-      pt: "Marque por WhatsApp, telefone ou online. Se não souber qual a especialidade indicada, descreva-nos a situação e orientamos.",
-      en: "Book on WhatsApp, by phone or online. If you are unsure which speciality is right for you, describe your situation and we will advise.",
+      pt: "Marque online, aqui no site, ou por WhatsApp e telefone. Se não souber qual a especialidade indicada, descreva-nos a situação e orientamos.",
+      en: "Book online, right here on the site, or on WhatsApp and by phone. If you are unsure which speciality is right for you, describe your situation and we will advise.",
     },
     closeTitle: { pt: { light: "Contactos", strong: "e localização" }, en: { light: "Contact", strong: "and location" } } satisfies Split,
     /** The closing booking card's panel (CtaBand, client 2026-12-07): one row per way to book. */
