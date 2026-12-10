@@ -73,7 +73,8 @@ export default async function ClinicPage({ params }: PageProps<"/[locale]/sobre"
   const careersTitle = tr(clinicPage.careersTitle, locale);
   const gallery = tr(galleryPage.title, locale);
   const posts = await getInstagramPosts(9);
-  const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(tr(careers.mailSubject, locale))}&body=${encodeURIComponent(tr(careers.mailBody, locale))}`;
+  // Gmail web compose: a bare mailto: does nothing when no mail app is set up (client 2026-12-10).
+  const mailto = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}&su=${encodeURIComponent(tr(careers.mailSubject, locale))}&body=${encodeURIComponent(tr(careers.mailBody, locale))}`;
 
   return (
     <>
@@ -218,7 +219,7 @@ export default async function ClinicPage({ params }: PageProps<"/[locale]/sobre"
               ))}
             </ul>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button href={mailto} size="lg" track="click_email" icon={<Mail aria-hidden />}>
+              <Button href={mailto} external size="lg" track="click_email" icon={<Mail aria-hidden />}>
                 {t("cta.sendCv")}
               </Button>
               <a href={`mailto:${contact.email}`} data-track="click_email" className="inline-flex min-h-11 items-center font-semibold break-all text-cyan-deep underline underline-offset-4 hover:text-ink">
