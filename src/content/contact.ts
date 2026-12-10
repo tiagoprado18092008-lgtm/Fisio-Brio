@@ -20,6 +20,15 @@ export const contact = {
       en: "Call to a Portuguese landline",
     } satisfies L<string>,
   },
+  /** The WhatsApp number also takes calls (client 2026-12-10: "o contacto do móvel"). */
+  mobile: {
+    display: "913 628 058",
+    href: "tel:+351913628058",
+    note: {
+      pt: "Chamada para a rede móvel nacional",
+      en: "Call to a Portuguese mobile",
+    } satisfies L<string>,
+  },
   whatsapp: {
     display: "913 628 058",
     number: "351913628058",

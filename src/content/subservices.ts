@@ -84,8 +84,9 @@ export const subServices: SubService[] = [
       pt: "Olá! Gostaria de marcar fisioterapia para uma dor músculo-esquelética.",
       en: "Hello! I would like to book physiotherapy for musculoskeletal pain.",
     },
-    visual: "rpgDetalhe",
-    visualDetail: "osteopatiaManual",
+    // Client 2026-12-10: the standing-back photo is RPG's own; not here too.
+    visual: "osteopatiaManual",
+    visualDetail: "salaClara",
   },
   {
     parent: "fisioterapia",
@@ -208,6 +209,69 @@ export const subServices: SubService[] = [
     },
     visual: "pilatesDetalhe",
     visualDetail: "sala",
+  },
+  // Added on the client's request (2026-12-10). Copy kept general: no named
+  // techniques or conditions the clinic hasn't listed. [CONFIRMAR] who delivers it.
+  {
+    parent: "fisioterapia",
+    slug: "neurologica",
+    title: { pt: "Fisioterapia neurológica", en: "Neurological physiotherapy" },
+    short: {
+      pt: "Recuperar movimento, equilíbrio e autonomia depois de uma lesão ou doença neurológica.",
+      en: "Regaining movement, balance and independence after a neurological injury or condition.",
+    },
+    intro: {
+      pt: "É a área da fisioterapia que acompanha pessoas com alterações do sistema nervoso, como depois de um AVC ou em doenças neurológicas que afetam o movimento, o equilíbrio e a coordenação.\n\nAvaliamos o que a pessoa consegue fazer hoje e o que é mais importante recuperar: andar com mais segurança, levantar-se sozinha, usar melhor o braço ou a mão nas tarefas do dia a dia.\n\nO plano é feito à medida e revisto com regularidade, com a família sempre que ajuda. Quando a deslocação é difícil, podemos acompanhar em casa, com a fisioterapia ao domicílio.",
+      en: "This is the area of physiotherapy that supports people with changes in the nervous system, such as after a stroke or with neurological conditions that affect movement, balance and coordination.\n\nWe assess what the person can do today and what matters most to regain: walking more safely, getting up unaided, making better use of the arm or hand in everyday tasks.\n\nThe plan is tailored and reviewed regularly, with the family involved whenever it helps. When travelling is difficult, we can continue at home with home physiotherapy.",
+    },
+    indications: {
+      pt: ["Depois de um AVC", "Doença de Parkinson", "Esclerose múltipla", "Alterações do equilíbrio e quedas", "Dificuldade na marcha", "Lesões de nervos periféricos"],
+      en: ["After a stroke", "Parkinson's disease", "Multiple sclerosis", "Balance problems and falls", "Difficulty walking", "Peripheral nerve injuries"],
+    },
+    howItWorks: {
+      pt: [
+        { step: "Avaliação", text: "Movimento, força, equilíbrio e marcha, e os objetivos da pessoa e da família." },
+        { step: "Treino", text: "Exercício orientado e treino das tarefas do dia a dia, ajustados a cada fase." },
+        { step: "Autonomia", text: "Estratégias e exercícios para casa, com reavaliações para acompanhar a evolução." },
+      ],
+      en: [
+        { step: "Assessment", text: "Movement, strength, balance and walking, and the goals of the person and their family." },
+        { step: "Training", text: "Guided exercise and practice of everyday tasks, adjusted to each stage." },
+        { step: "Independence", text: "Strategies and exercises for home, with reassessments to follow progress." },
+      ],
+    },
+    faq: {
+      pt: [
+        { q: "Preciso de relatório médico?", a: "Ajuda muito. Traga os relatórios e exames que tiver: permitem-nos planear o acompanhamento com segurança." },
+        { q: "Um familiar pode assistir às sessões?", a: "Sim, e muitas vezes é útil: assim aprende a ajudar nos exercícios e nas tarefas do dia a dia." },
+      ],
+      en: [
+        { q: "Do I need a medical report?", a: "It helps a great deal. Bring any reports and scans you have: they let us plan care safely." },
+        { q: "Can a family member attend the sessions?", a: "Yes, and it is often useful: they learn how to help with the exercises and everyday tasks." },
+      ],
+    },
+    seo: {
+      pt: {
+        title: "Fisioterapia neurológica em Penafiel",
+        description:
+          "Fisioterapia depois de um AVC ou em doenças neurológicas, na Fisio Brio, em Oldrões, Penafiel, ou em casa: movimento, equilíbrio, marcha e autonomia.",
+        shareTitle: "Fisioterapia neurológica · Fisio Brio",
+        shareDescription: "Movimento, equilíbrio e autonomia após um AVC ou doença neurológica, em Penafiel.",
+      },
+      en: {
+        title: "Neurological physiotherapy in Penafiel",
+        description:
+          "Physiotherapy after a stroke or with neurological conditions at Fisio Brio in Oldrões, Penafiel, or at home: movement, balance, walking and independence.",
+        shareTitle: "Neurological physiotherapy · Fisio Brio",
+        shareDescription: "Movement, balance and independence after a stroke or neurological condition, in Penafiel.",
+      },
+    },
+    whatsappText: {
+      pt: "Olá! Gostaria de marcar fisioterapia neurológica.",
+      en: "Hello! I would like to book neurological physiotherapy.",
+    },
+    visual: "salaExercicio",
+    visualDetail: "elasticos",
   },
   {
     parent: "fisioterapia",

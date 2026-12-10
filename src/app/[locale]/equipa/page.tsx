@@ -75,9 +75,11 @@ export default async function TeamPage({ params }: PageProps<"/[locale]/equipa">
                   <h2 id={`${m.slug}-name`} {...rv(1)} className="mt-3 text-display font-bold">
                     {m.name}
                   </h2>
-                  <p {...rv(2)} className="mt-6 max-w-[56ch] text-lead leading-relaxed text-soft">
-                    {tr(m.bio, locale)}
-                  </p>
+                  <div {...rv(2)} className="mt-6 grid max-w-[60ch] gap-4 leading-relaxed text-soft">
+                    {tr(m.bio, locale).split("\n\n").map((para, k) => (
+                      <p key={k} className={k === 0 ? "text-lead" : undefined}>{para}</p>
+                    ))}
+                  </div>
                   <div {...rv(4)} className="mt-9">
                     <Button
                       href={whatsappUrl(tr(teamPage.bookText, locale).replace("{name}", m.name))}

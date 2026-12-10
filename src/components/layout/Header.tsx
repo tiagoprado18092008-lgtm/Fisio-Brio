@@ -74,7 +74,18 @@ export function Header({
             aria-hidden
             className="pointer-events-none absolute inset-x-10 -top-px h-px bg-gradient-to-r from-transparent via-white to-transparent"
           />
-          <Link href="/" aria-label={labels.home} className="shrink-0 transition-[scale] duration-300 active:scale-[0.97]">
+          {/* Always lands on the home hero: from another page Next opens "/" at
+              the top; on the home itself the click scrolls back up (client 2026-12-10). */}
+          <Link
+            href="/"
+            aria-label={labels.home}
+            onClick={(e) => {
+              if (pathname !== "/") return;
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              if (location.hash) history.replaceState(history.state, "", location.pathname);
+            }}
+            className="shrink-0 transition-[scale] duration-300 active:scale-[0.97]">
             <Logo priority />
           </Link>
 

@@ -166,14 +166,17 @@ export const pages = {
 export const about = {
   story: l(
     [
-      "A Fisio Brio é uma clínica de fisioterapia, osteopatia, pilates clínico e psicologia em Oldrões, Penafiel, fundada pela fisioterapeuta e osteopata Joana Mota.",
-      "O nome diz o que queremos: fazer o nosso trabalho com brio, com cuidado, energia e orgulho no que fazemos. É isso que pedimos a nós próprios em cada consulta.",
-      "Recebemos crianças, jovens, adultos, seniores, desportistas, grávidas e mulheres no pós-parto, e quem passa o dia sentado ao computador. Vêm de Penafiel e dos concelhos vizinhos; quando não podem vir, vamos nós.",
+      "A Fisio Brio é uma clínica de fisioterapia, RPG, osteopatia, pilates clínico e psicologia em Oldrões, Penafiel, fundada em 2022 pela fisioterapeuta Joana Mota.",
+      // Client copy 2026-12-10 (from here to the end).
+      "Acompanhamos utentes de todas as idades e condições, porque cada pessoa é única e traz consigo uma história, um corpo e objetivos próprios. Por isso, não há tratamentos iguais: há planos pensados à medida, ajustados a cada fase da recuperação e a cada necessidade.",
+      "Valorizamos a melhoria da qualidade de vida, a prevenção e o bem-estar, e não só a resolução da dor. Porque o objetivo vai além de acabar com o desconforto: é devolver confiança ao movimento, ensinar a cuidar do corpo e permitir que cada pessoa volte, com segurança, àquilo que mais gosta de fazer.",
+      "Cada consulta começa por ouvir. O resto constrói-se juntos.",
     ],
     [
-      "Fisio Brio is a physiotherapy, osteopathy, clinical pilates and psychology clinic in Oldrões, Penafiel, founded by physiotherapist and osteopath Joana Mota.",
-      "The name says what we aim for. In Portuguese, doing something \"com brio\" means doing it with care, energy and pride. That is what we ask of ourselves at every appointment.",
-      "We see children, young people, adults, older adults, sportspeople, pregnant women and new mothers, and people who spend the day sitting at a computer. They come from Penafiel and the neighbouring municipalities; when they cannot come to us, we go to them.",
+      "Fisio Brio is a physiotherapy, RPG, osteopathy, clinical pilates and psychology clinic in Oldrões, Penafiel, founded in 2022 by physiotherapist Joana Mota.",
+      "We care for people of every age and condition, because each person is unique and brings their own story, body and goals. That is why no two treatments are the same: plans are tailored, adjusted to each stage of recovery and to each need.",
+      "We value better quality of life, prevention and wellbeing, not only relief from pain. The aim goes beyond ending discomfort: it is to restore confidence in movement, teach people to look after their bodies and let each person return safely to what they love doing.",
+      "Every appointment starts by listening. The rest we build together.",
     ],
   ),
   howTitle: l("Como trabalhamos", "How we work"),
@@ -250,8 +253,9 @@ export const teamPage = {
   founder: l("Fundadora", "Founder"),
   areas: l("Áreas", "Areas"),
   quote: l(
-    "Fazer o nosso trabalho com brio: com cuidado, energia e orgulho no que fazemos. É isso que pedimos a nós próprios em cada consulta.",
-    "Doing our work \"com brio\": with care, energy and pride in what we do. That is what we ask of ourselves at every appointment.",
+    // The clinic's motto, in Joana's words (client 2026-12-10).
+    "Mais do que tratar, cuidar de pessoas.",
+    "More than treating: caring for people.",
   ),
   collabTitle: l({ light: "Especialidades", strong: "em colaboração" }, { light: "Specialities", strong: "in collaboration" }),
   collabText: l(
@@ -351,7 +355,8 @@ export const contactPage = {
   bookingOpen: l("Abrir numa página à parte", "Open in a separate page"),
   emailText: l("Para pedidos de informação, documentos e candidaturas.", "For enquiries, documents and job applications."),
   emailAction: l("Enviar email", "Send an email"),
-};
+  mobileTitle: l("Telemóvel", "Mobile"),
+  mobileText: l("O mesmo número do WhatsApp, também para chamadas.", "The same number as WhatsApp, for calls too."),};
 
 /* ── Legal texts ───────────────────────────────────────────────────────── */
 

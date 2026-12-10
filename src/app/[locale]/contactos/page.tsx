@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, Navigation, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, Navigation, Phone, Smartphone } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { contact, fullAddress, hoursSummary, mapsDirectionsUrl, mapsEmbedUrl, whatsappUrl } from "@/content/contact";
@@ -63,6 +63,17 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
       external: false,
     },
     {
+      key: "mobile",
+      icon: <Smartphone className="size-[22px]" aria-hidden />,
+      title: tr(contactPage.mobileTitle, locale),
+      value: contact.mobile.display,
+      text: `${tr(contactPage.mobileText, locale)} (${lcFirst(tr(contact.mobile.note, locale))})`,
+      action: cards.phone.action,
+      href: contact.mobile.href,
+      track: "click_phone",
+      external: false,
+    },
+    {
       key: "email",
       icon: <Mail className="size-[22px]" aria-hidden />,
       title: t("contact.email"),
@@ -99,7 +110,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
       {/* Ways in */}
       <section aria-label={page.title} className="bg-paper py-20 lg:py-24">
-        <ul className="frame grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="frame grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {ways.map((w, i) => (
             <li key={w.key} {...rv(i)}>
               <a

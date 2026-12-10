@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { AGENCY, isPending } from "@/config/site";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, Smartphone } from "lucide-react";
 import { contact, hoursSummary, mapsDirectionsUrl, whatsappUrl } from "@/content/contact";
 import { mainNav } from "@/content/navigation";
 import { categories, serviceHref, servicesByCategory } from "@/content/services";
@@ -133,6 +133,14 @@ export async function Footer({ locale }: { locale: Locale }) {
                     <a href={contact.phone.href} className="text-body hover:text-ink">{contact.phone.display}</a>
                     <br />
                     <span className="text-[0.7rem] text-soft">({tr(contact.phone.note, locale).toLowerCase()})</span>
+                  </span>
+                </li>
+                <li className="flex gap-2.5">
+                  <Smartphone size={15} className="mt-0.5 shrink-0 text-cyan-deep" aria-hidden />
+                  <span>
+                    <a href={contact.mobile.href} data-track="click_phone" className="text-body hover:text-ink">{contact.mobile.display}</a>
+                    <br />
+                    <span className="text-[0.7rem] text-soft">({tr(contact.mobile.note, locale).toLowerCase()})</span>
                   </span>
                 </li>
                 <li className="flex gap-2.5">

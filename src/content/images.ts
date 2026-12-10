@@ -49,11 +49,12 @@ export const photos = {
     licence: "",
     source: "",
   },
+  /** Client 2026-12-10: the hands-at-the-head photo moved to Osteopatia (`osteopatiaMaos`); physiotherapy detail is now the ultrasound scanner (Osteopatia_02). */
   fisioterapiaDetalhe: {
-    src: "/images/detalhe/fisioterapia-manual.jpg",
-    width: 2217,
+    src: "/images/detalhe/fisioterapia-ecografo.jpg",
+    width: 1707,
     height: 2560,
-    alt: { pt: "Mãos da fisioterapeuta a apoiar a cabeça e a cervical de um paciente deitado na marquesa", en: "The physiotherapist’s hands supporting the head and neck of a patient lying on the table" },
+    alt: { pt: "Fisioterapeuta da Fisio Brio junto ao ecógrafo, com a sonda na mão", en: "A Fisio Brio physiotherapist beside the ultrasound scanner, probe in hand" },
     credit: OWN,
     licence: "",
     source: "",
@@ -95,6 +96,16 @@ export const photos = {
     licence: "",
     source: "",
   },
+  /** Osteopathy header (client 2026-12-10, "era esta que falava"): RPG_04, the osteopath's hands under a patient's head. Replaces `osteopatiaNuca`. */
+  osteopatiaMaos: {
+    src: "/images/servicos/osteopatia-maos.jpg",
+    width: 2560,
+    height: 1707,
+    alt: { pt: "Osteopata com as mãos sob a cabeça e a cervical de um paciente deitado", en: "An osteopath with her hands under the head and neck of a patient lying down" },
+    credit: OWN,
+    licence: "",
+    source: "",
+  },
   /** Pressotherapy boots and trousers on a patient (Osteopatia_03), for the equipment card. */
   pressoterapiaBotas: {
     src: "/images/detalhe/pressoterapia-botas.jpg",
@@ -123,11 +134,12 @@ export const photos = {
     licence: "",
     source: "",
   },
+  /** Client 2026-12-10: no faces of the freelance colleagues where it can be avoided — Pediátrica_03, hands only (was _01, her face). */
   pediatricaDetalhe: {
-    src: "/images/detalhe/osteopatia-pediatrica.jpg",
+    src: "/images/detalhe/osteopatia-pediatrica-maos.jpg",
     width: 1707,
     height: 2560,
-    alt: { pt: "Osteopata sorridente com um bebé ao colo", en: "A smiling osteopath holding a baby on her lap" },
+    alt: { pt: "Mãos da osteopata numa técnica suave na perna de um bebé", en: "The osteopath’s hands using a gentle technique on a baby’s leg" },
     credit: OWN,
     licence: "",
     source: "",
@@ -160,11 +172,12 @@ export const photos = {
     licence: "",
     source: "",
   },
+  /** Client 2026-12-10: the psychologist (freelance) without her face — Psicologia_04 (was _02). */
   psicologia: {
-    src: "/images/servicos/psicologia.jpg",
+    src: "/images/servicos/psicologia-consulta.jpg",
     width: 2560,
     height: 1707,
-    alt: { pt: "Psicóloga a ouvir uma paciente, sentadas à mesa do consultório", en: "A psychologist listening to a patient across the consulting-room table" },
+    alt: { pt: "Mãos da psicóloga e da paciente sobre a mesa do consultório, com papel e lápis", en: "The psychologist’s and patient’s hands on the consulting-room table, with paper and pencil" },
     credit: OWN,
     licence: "",
     source: "",
@@ -188,7 +201,7 @@ export const photos = {
     source: "",
   },
   equipa: {
-    src: "/images/clinica/equipa.jpg",
+    src: "/images/clinica/equipa-v2.jpg",
     width: 2560,
     height: 1707,
     alt: { pt: "Joana Mota e Daniela Moreira, fisioterapeutas da Fisio Brio", en: "Joana Mota and Daniela Moreira, physiotherapists at Fisio Brio" },
@@ -197,7 +210,7 @@ export const photos = {
     source: "",
   },
   equipaEntrada: {
-    src: "/images/clinica/equipa-entrada.jpg",
+    src: "/images/clinica/equipa-entrada-v2.jpg",
     width: 1707,
     height: 2560,
     alt: { pt: "Joana Mota e Daniela Moreira à entrada da clínica", en: "Joana Mota and Daniela Moreira at the clinic entrance" },
@@ -405,7 +418,7 @@ export const photos = {
     source: "",
   },
   equipaRetrato: {
-    src: "/images/clinica/equipa-retrato.jpg",
+    src: "/images/clinica/equipa-retrato-v2.jpg",
     width: 1707,
     height: 2560,
     alt: { pt: "Joana Mota e Daniela Moreira, lado a lado e sorridentes", en: "Joana Mota and Daniela Moreira side by side, smiling" },
@@ -416,7 +429,7 @@ export const photos = {
   /** Home hero (client's choice, 2026-12-05): Servicos_Pilates_02 at full width (lg+).
    *  3840px wide because the frame is 100vw: a 1920px screen at 2x asks for 3840w. */
   heroPilates: {
-    src: "/images/servicos/hero-pilates.jpg",
+    src: "/images/servicos/hero-pilates-v2.jpg",
     width: 3840,
     height: 2560,
     alt: { pt: "Fisioterapeuta da Fisio Brio ajoelhada a corrigir o agachamento de uma paciente na sala de exercício", en: "A Fisio Brio physiotherapist kneeling to correct a patient’s squat in the exercise room" },
@@ -427,7 +440,7 @@ export const photos = {
   /** The same photo below lg, cropped around the physiotherapist so her face sits
    *  between the header and the headline. */
   heroPilatesMobile: {
-    src: "/images/servicos/hero-pilates-mobile.jpg",
+    src: "/images/servicos/hero-pilates-mobile-v2.jpg",
     width: 2048,
     height: 2860,
     alt: { pt: "Fisioterapeuta da Fisio Brio ajoelhada a corrigir o agachamento de uma paciente na sala de exercício", en: "A Fisio Brio physiotherapist kneeling to correct a patient’s squat in the exercise room" },

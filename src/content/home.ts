@@ -15,8 +15,8 @@ export const home = {
     /** The word of the title set on a cyan highlight box (must appear in titleLines). */
     highlight: { pt: "brio", en: "brio" },
     standfirst: {
-      pt: "Fisioterapia, osteopatia, pilates clínico e psicologia em Oldrões, Penafiel. Avaliamos cada caso com tempo e acompanhamos a recuperação na clínica ou no domicílio, dos bebés aos seniores.",
-      en: "Physiotherapy, osteopathy, clinical pilates and psychology in Oldrões, Penafiel. We assess each case thoroughly and support your recovery at the clinic or at home, from babies to older adults.",
+      pt: "Fisioterapia, RPG, osteopatia, pilates clínico e psicologia em Oldrões, Penafiel. Avaliamos cada caso com tempo e acompanhamos a recuperação na clínica ou no domicílio, dos bebés aos seniores.",
+      en: "Physiotherapy, RPG, osteopathy, clinical pilates and psychology in Oldrões, Penafiel. We assess each case thoroughly and support your recovery at the clinic or at home, from babies to older adults.",
     },
     secondary: { pt: "Conhecer os serviços", en: "Explore our services" },
     /** Shown until the clinic's own hero photo exists. */

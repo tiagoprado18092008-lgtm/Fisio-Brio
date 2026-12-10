@@ -78,7 +78,9 @@ export function WhatsAppFloat({
   const hidden = !open && clear !== false;
 
   return (
-    <div className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+    // The wrapper is as tall as the closed panel: it must never take taps,
+    // or it blocks every link under it on phones (client 2026-12-10).
+    <div className="pointer-events-none fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
       <div
         role="dialog"
         aria-label={`${c.name} – ${c.sub}`}
@@ -86,7 +88,7 @@ export function WhatsAppFloat({
         inert={!open}
         className={cn(
           "flex h-[min(31rem,calc(100dvh-7rem))] w-[min(20.5rem,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-[1.4rem] bg-white shadow-[0_24px_60px_-20px_rgb(6_53_64/0.45)] transition-[opacity,scale,translate] duration-300 ease-[var(--ease-soft)]",
-          open ? "opacity-100" : "pointer-events-none translate-y-3 scale-95 opacity-0",
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none translate-y-3 scale-95 opacity-0",
         )}
       >
         <header className="flex items-center gap-3 bg-gradient-to-r from-[#0f9f6e] to-[#25d366] px-4 py-3.5 text-white">
@@ -172,7 +174,7 @@ export function WhatsAppFloat({
         aria-hidden={hidden && clear === true ? true : undefined}
         tabIndex={hidden && clear === true ? -1 : undefined}
         className={cn(
-          "inline-flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-[#25d366] to-[#0f9f6e] text-white shadow-float transition-[translate,scale,opacity] duration-300 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:scale-105 active:translate-y-0 active:scale-95",
+          "pointer-events-auto inline-flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-[#25d366] to-[#0f9f6e] text-white shadow-float transition-[translate,scale,opacity] duration-300 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:scale-105 active:translate-y-0 active:scale-95",
           hidden && "in-[.js]:max-sm:pointer-events-none in-[.js]:max-sm:translate-y-4 in-[.js]:max-sm:scale-90 in-[.js]:max-sm:opacity-0",
         )}
       >
