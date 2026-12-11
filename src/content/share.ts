@@ -28,9 +28,9 @@ export const brandShareImage = img(
 /** Share image by page path (as in `pageMetadata`'s `path`). */
 export const shareImages: Record<string, ShareImage> = {
   "/": img(
-    "/og/inicio.jpg",
-    "Fisioterapeuta da Fisio Brio a tratar a cervical de um paciente",
-    "A Fisio Brio physiotherapist treating a patient's neck",
+    "/og/marca.jpg", // client 2026-12-11: the clinic logo on the home link preview
+    "Logótipo da Fisio Brio: fisioterapia, saúde, bem-estar",
+    "The Fisio Brio logo: physiotherapy, health, wellbeing",
   ),
   "/servicos": img("/og/servicos.jpg", "Sala de exercício da Fisio Brio, com bolas e espaldar", "The Fisio Brio exercise room, with balls and wall bars"),
   "/fisioterapia": img("/og/fisioterapia.jpg", "Fisioterapia com ultrassom na coxa", "Physiotherapy with ultrasound on the thigh"),
