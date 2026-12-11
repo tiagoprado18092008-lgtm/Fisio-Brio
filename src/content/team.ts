@@ -13,7 +13,7 @@ export interface TeamMember {
 }
 
 const photo = (slug: string, name: string, ready = false): ImageSlot => ({
-  src: `/images/equipa/${slug}-v2.jpg`,
+  src: `/images/equipa/${slug}-v3.jpg`,
   alt: { pt: `Fotografia de ${name}`, en: `Photo of ${name}` },
   ready,
 });
