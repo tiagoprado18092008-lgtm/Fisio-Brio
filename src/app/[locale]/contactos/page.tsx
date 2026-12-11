@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, Navigation, Phone, Smartphone } from "lucide-react";
+import { ArrowUpRight, Mail, Navigation, Phone } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { contact, fullAddress, hoursSummary, mapsDirectionsUrl, mapsEmbedUrl, whatsappUrl } from "@/content/contact";
@@ -59,17 +59,6 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
       text: `${cards.phone.text} (${lcFirst(note)})`,
       action: cards.phone.action,
       href: contact.phone.href,
-      track: "click_phone",
-      external: false,
-    },
-    {
-      key: "mobile",
-      icon: <Smartphone className="size-[22px]" aria-hidden />,
-      title: tr(contactPage.mobileTitle, locale),
-      value: contact.mobile.display,
-      text: `${tr(contactPage.mobileText, locale)} (${lcFirst(tr(contact.mobile.note, locale))})`,
-      action: cards.phone.action,
-      href: contact.mobile.href,
       track: "click_phone",
       external: false,
     },

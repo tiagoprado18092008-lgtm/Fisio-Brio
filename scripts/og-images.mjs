@@ -32,7 +32,7 @@ const cards = [
   { name: "osteopatia-pediatrica", src: "public/images/servicos/osteopatia-pediatrica.jpg", y: 0.7, corner: "left" },
   { name: "pilates-clinico-v2", src: "public/images/servicos/hero-pilates-v2.jpg", y: 0.2, corner: "left" },
   { name: "psicologia-consulta", src: "public/images/servicos/psicologia-consulta.jpg", y: 0.5, corner: "right" },
-  { name: "musculo-esqueletica", src: "public/images/detalhe/osteopatia.jpg", y: 0.4, corner: "left" },
+  { name: "musculo-esqueletica-v2", src: "public/images/servicos/mobilizacao.jpg", y: 0.5, corner: "left" },
   { name: "desportiva", src: "public/images/clinica/elasticos.jpg", y: 0.45, corner: "left" },
   { name: "pos-operatoria-exercicio", src: "public/images/detalhe/pilates.jpg", y: 0.55, corner: "right" },
   { name: "neurologica", src: "public/images/clinica/sala-exercicio.jpg", y: 0.5, corner: "left" },

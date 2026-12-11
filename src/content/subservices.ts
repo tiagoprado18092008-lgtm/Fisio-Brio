@@ -85,7 +85,7 @@ export const subServices: SubService[] = [
       en: "Hello! I would like to book physiotherapy for musculoskeletal pain.",
     },
     // Client 2026-12-10: the standing-back photo is RPG's own; not here too.
-    visual: "osteopatiaManual",
+    visual: "mobilizacao", // client 2026-12-11: joint mobilisation (ankle) — the chest/neck photo read as osteopathy
     visualDetail: "salaClara",
   },
   {

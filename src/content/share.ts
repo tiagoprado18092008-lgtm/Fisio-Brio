@@ -45,7 +45,7 @@ export const shareImages: Record<string, ShareImage> = {
   ),
   "/psicologia": img("/og/psicologia-consulta.jpg", "Consulta de psicologia na Fisio Brio", "A psychology appointment at Fisio Brio"),
   "/fisioterapia/musculo-esqueletica": img(
-    "/og/musculo-esqueletica.jpg",
+    "/og/musculo-esqueletica-v2.jpg",
     "Fisioterapeuta a tratar o ombro e o pescoço de um paciente",
     "A physiotherapist treating a patient's shoulder and neck",
   ),

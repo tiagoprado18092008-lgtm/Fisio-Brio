@@ -24,7 +24,7 @@ export function JsonLd({ locale }: { locale: Locale }) {
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo.png`,
     image: `${SITE_URL}/brand/logo.png`,
-    telephone: "+351255093487",
+    telephone: "+351913628058",
     email: contact.email,
     address: {
       "@type": "PostalAddress",

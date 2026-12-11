@@ -368,7 +368,7 @@ export const privacy: L<Section[]> = l(
     {
       title: "Quem é o responsável",
       paragraphs: [
-        "O responsável pelo tratamento dos seus dados pessoais é a Fisio Brio Unipessoal, Lda., NIF 516953567, com sede na Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel. Para qualquer questão sobre os seus dados, contacte-nos pelo email fisiobrio2022@gmail.com ou pelo telefone 255 093 487 (chamada para a rede fixa nacional).",
+        "O responsável pelo tratamento dos seus dados pessoais é a Fisio Brio Unipessoal, Lda., NIF 516953567, com sede na Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel. Para qualquer questão sobre os seus dados, contacte-nos pelo email fisiobrio2022@gmail.com ou pelo telefone 913 628 058 (chamada para a rede móvel nacional).",
       ],
     },
     {
@@ -448,7 +448,7 @@ export const privacy: L<Section[]> = l(
     {
       title: "Who is responsible",
       paragraphs: [
-        "The controller of your personal data is Fisio Brio Unipessoal, Lda., tax number (NIF) 516953567, registered at Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel, Portugal. For any question about your data, contact us at fisiobrio2022@gmail.com or on +351 255 093 487 (call to a Portuguese landline).",
+        "The controller of your personal data is Fisio Brio Unipessoal, Lda., tax number (NIF) 516953567, registered at Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel, Portugal. For any question about your data, contact us at fisiobrio2022@gmail.com or on +351 913 628 058 (call to a Portuguese mobile).",
       ],
     },
     {
@@ -622,7 +622,7 @@ export const legalNotice: L<Section[]> = l(
     {
       title: "Identificação",
       paragraphs: [
-        "Este site pertence à Fisio Brio Unipessoal, Lda., NIF 516953567, com sede na Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel. Email: fisiobrio2022@gmail.com. Telefone: 255 093 487 (chamada para a rede fixa nacional).",
+        "Este site pertence à Fisio Brio Unipessoal, Lda., NIF 516953567, com sede na Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel. Email: fisiobrio2022@gmail.com. Telefone: 913 628 058 (chamada para a rede móvel nacional).",
         "Estabelecimento prestador de cuidados de saúde registado na Entidade Reguladora da Saúde (ERS) com o n.º E161766.",
       ],
     },
@@ -658,7 +658,7 @@ export const legalNotice: L<Section[]> = l(
     {
       title: "Company details",
       paragraphs: [
-        "This website belongs to Fisio Brio Unipessoal, Lda., tax number (NIF) 516953567, registered at Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel, Portugal. Email: fisiobrio2022@gmail.com. Phone: +351 255 093 487 (call to a Portuguese landline).",
+        "This website belongs to Fisio Brio Unipessoal, Lda., tax number (NIF) 516953567, registered at Rua de Carvalho de Baixo, n.º 19, 4575-264 Oldrões, Penafiel, Portugal. Email: fisiobrio2022@gmail.com. Phone: +351 913 628 058 (call to a Portuguese mobile).",
         "Healthcare provider registered with the Portuguese Health Regulatory Authority (ERS) under no. E161766.",
       ],
     },

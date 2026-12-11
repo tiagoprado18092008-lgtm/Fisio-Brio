@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { ArrowUpRight, CalendarCheck, Clock, Mail, Phone, Smartphone } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Clock, Mail, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ZAPPY_URL, hasZappy } from "@/config/site";
 import { contact, hoursSummary, whatsappUrl } from "@/content/contact";
@@ -87,17 +87,6 @@ export async function CtaBand({
     external: false,
     label: `${t("call")} ${contact.phone.display} (${note})`,
   };
-  const mobileNote = tr(contact.mobile.note, locale);
-  const mobile: Channel = {
-    key: "mobile",
-    icon: <Smartphone className="size-[18px]" aria-hidden />,
-    title: contact.mobile.display,
-    text: mobileNote,
-    href: contact.mobile.href,
-    track: "click_phone",
-    external: false,
-    label: `${t("call")} ${contact.mobile.display} (${mobileNote})`,
-  };
   const email: Channel = {
     key: "email",
     icon: <Mail className="size-[18px]" aria-hidden />,
@@ -107,7 +96,7 @@ export async function CtaBand({
     track: "click_email",
     external: false,
   };
-  const channels = hasZappy ? [online, whatsapp, phone, mobile] : [whatsapp, phone, mobile, email];
+  const channels = hasZappy ? [online, whatsapp, phone] : [whatsapp, phone, email];
 
   return (
     <section

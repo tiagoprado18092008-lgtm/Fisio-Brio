@@ -144,7 +144,7 @@ export const photos = {
     licence: "",
     source: "",
   },
-  /** Hands mobilising a foot. Not shown since 2026-12-05 (client: no foot on the physiotherapy page); kept only as the photo-free home-visit service's fallback key. */
+  /** Hands mobilising an ankle joint. Header of /fisioterapia/musculo-esqueletica (client 2026-12-11) and Osteopatia detail; never on the main Fisioterapia page (no foot there). */
   mobilizacao: {
     src: "/images/servicos/mobilizacao.jpg",
     width: 2560,

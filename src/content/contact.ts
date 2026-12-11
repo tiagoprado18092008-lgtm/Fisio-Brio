@@ -12,7 +12,17 @@ export const contact = {
     region: "Porto",
     country: "PT",
   },
+  /** Client 2026-12-11: show only the mobile, never the landline (255 093 487). */
   phone: {
+    display: "913 628 058",
+    href: "tel:+351913628058",
+    note: {
+      pt: "Chamada para a rede móvel nacional",
+      en: "Call to a Portuguese mobile",
+    } satisfies L<string>,
+  },
+  /** Landline: footer only (client 2026-12-11). */
+  landline: {
     display: "255 093 487",
     href: "tel:+351255093487",
     note: {
