@@ -28,7 +28,7 @@ export const brandShareImage = img(
 /** Share image by page path (as in `pageMetadata`'s `path`). */
 export const shareImages: Record<string, ShareImage> = {
   "/": img(
-    "/og/inicio-fisiobrio.jpg", // client 2026-12-11: the logo lettering FISIO / BRIO stacked to fill the square WhatsApp crops (scripts/og-home.mjs)
+    "/og/inicio-banner.jpg", // client 2026-12-11: the client's own banner logo (scripts/og-home.mjs)
     "Logótipo Fisio Brio",
     "Fisio Brio logo",
   ),
