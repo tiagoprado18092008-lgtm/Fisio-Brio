@@ -28,9 +28,9 @@ export const brandShareImage = img(
 /** Share image by page path (as in `pageMetadata`'s `path`). */
 export const shareImages: Record<string, ShareImage> = {
   "/": img(
-    "/og/inicio-logo.jpg", // client 2026-12-11: whole logo inside the square WhatsApp crops (scripts/og-home.mjs)
-    "Logótipo da Fisio Brio: fisioterapia, saúde, bem-estar",
-    "The Fisio Brio logo: physiotherapy, health, wellbeing",
+    "/og/inicio-simbolo.jpg", // client 2026-12-11: the mark fills the square WhatsApp crops (scripts/og-home.mjs)
+    "Símbolo da Fisio Brio: cérebro, coluna e coração",
+    "The Fisio Brio mark: brain, spine and heart",
   ),
   "/servicos": img("/og/servicos.jpg", "Sala de exercício da Fisio Brio, com bolas e espaldar", "The Fisio Brio exercise room, with balls and wall bars"),
   "/fisioterapia": img("/og/fisioterapia.jpg", "Fisioterapia com ultrassom na coxa", "Physiotherapy with ultrasound on the thigh"),
