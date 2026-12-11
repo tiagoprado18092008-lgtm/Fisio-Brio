@@ -417,6 +417,26 @@ export const photos = {
     licence: "",
     source: "",
   },
+  /* Neurological physiotherapy (client 2026-12-10: generic photos, no faces).
+   * Pexels licence: free use, no attribution required. */
+  neurologicaBanda: {
+    src: "/images/servicos/neurologica-banda.jpg",
+    width: 2560,
+    height: 1707,
+    alt: { pt: "Fisioterapeuta apoia o braço de uma pessoa num exercício com banda elástica", en: "A physiotherapist supports a person’s arm during a resistance-band exercise" },
+    credit: "Pexels",
+    licence: "Pexels License",
+    source: "https://www.pexels.com/photo/4506166/",
+  },
+  neurologicaMaos: {
+    src: "/images/detalhe/neurologica-maos.jpg",
+    width: 1700,
+    height: 3019,
+    alt: { pt: "Mãos a trabalhar plasticina num exercício de motricidade fina", en: "Hands working therapy putty in a fine-motor exercise" },
+    credit: "Pexels",
+    licence: "Pexels License",
+    source: "https://www.pexels.com/photo/30483024/",
+  },
   equipaRetrato: {
     src: "/images/clinica/equipa-retrato-v2.jpg",
     width: 1707,

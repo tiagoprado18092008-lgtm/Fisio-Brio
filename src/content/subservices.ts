@@ -270,8 +270,8 @@ export const subServices: SubService[] = [
       pt: "Olá! Gostaria de marcar fisioterapia neurológica.",
       en: "Hello! I would like to book neurological physiotherapy.",
     },
-    visual: "salaExercicio",
-    visualDetail: "elasticos",
+    visual: "neurologicaBanda",
+    visualDetail: "neurologicaMaos",
   },
   {
     parent: "fisioterapia",
